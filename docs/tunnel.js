@@ -1,1 +1,1 @@
-window.CORE_TUNNEL_URL = "https://electronics-prime-him-matt.trycloudflare.com";
+window.CORE_TUNNEL_URL = "https://longer-contents-enhanced-endless.trycloudflare.com";
