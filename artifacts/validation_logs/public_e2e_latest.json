@@ -1,0 +1,32 @@
+{
+  "base_url": "https://longer-contents-enhanced-endless.trycloudflare.com",
+  "http_ok": true,
+  "login_ok": true,
+  "setup_required": false,
+  "llm_available": true,
+  "pattern_tool": "load_pattern",
+  "pattern_answer_preview": "当前负荷 pattern 分析结果如下：\n\n- **基荷**：87.65 kW\n- **峰值负荷**：337.04 kW，峰值时段为 8:00、9:00、10:00、16:00、17:00、18:00\n- **工作日平均负荷**：137.0 kW，周末平均负荷：119.6 kW，周末负荷比工作日低 12.71%\n- **温度敏感性**：每升高 1°C，负荷增加 2.96 kW（高温）或减少 1.32 kW（低温）\n- **EV/夜间充电**：检测到 35 天可能的 EV 充电",
+  "physics_source": "PHYSICS_SIMULATION",
+  "physics_summary": {
+    "daily_grid_import_kwh": 100.92727136623297,
+    "peak_grid_import_kw": 30.537140122399183,
+    "daily_cost_usd": 9.289786364700184,
+    "renewable_fraction": 0.777179880132105,
+    "unserved_energy_kwh": 0.0,
+    "curtailed_energy_kwh": 0.0,
+    "grid_export_kwh": 171.46442634742738,
+    "load_energy_kwh": 823.8400000000001,
+    "pv_energy_kwh": 811.7362987954609,
+    "physics_source": "deterministic_python_discrete_time_v1"
+  },
+  "surrogate_source": "NEURAL_NETWORK_APPROXIMATION",
+  "surrogate_prediction": {
+    "daily_grid_import_kwh": 175.31243874569918,
+    "peak_grid_import_kw": 27.802421953010942,
+    "daily_cost_usd": 26.972871446298782,
+    "renewable_fraction": 0.7849640802397553,
+    "unserved_energy_kwh": 0.8160472911953427,
+    "result_source": "neural_network_surrogate_approximation",
+    "model_version": "1.0.0"
+  }
+}

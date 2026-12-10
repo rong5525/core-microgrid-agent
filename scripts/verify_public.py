@@ -4,6 +4,7 @@ import http.client
 import json
 import os
 import sys
+from pathlib import Path
 from urllib.parse import urlparse
 
 
@@ -45,6 +46,9 @@ def main() -> None:
             "physics_source": physics["result_source"], "physics_summary": physics["summary"],
             "surrogate_source": surrogate["result_source"], "surrogate_prediction": surrogate["prediction"],
         }
+        log_path = Path(__file__).resolve().parents[1] / "artifacts/validation_logs/public_e2e_latest.json"
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        log_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
         print(json.dumps(summary, ensure_ascii=True, indent=2))
         print("PUBLIC_E2E_OK")
     finally:
