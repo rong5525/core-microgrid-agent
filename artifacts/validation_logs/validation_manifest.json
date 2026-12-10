@@ -1,0 +1,21 @@
+{
+  "validated_at": "2026-12-10T03:45:49.714179+00:00",
+  "checks": [
+    {
+      "name": "unit_tests",
+      "exit_code": 0,
+      "log": "artifacts/validation_logs/unit_tests.txt"
+    },
+    {
+      "name": "source_self_check",
+      "exit_code": 0,
+      "log": "artifacts/validation_logs/source_self_check.txt"
+    },
+    {
+      "name": "http_e2e",
+      "exit_code": 0,
+      "log": "artifacts/validation_logs/http_e2e.txt"
+    }
+  ],
+  "all_passed": true
+}

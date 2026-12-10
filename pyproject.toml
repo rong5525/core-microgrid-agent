@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "core-microgrid-agent"
+version = "1.0.0"
+description = "Local-first microgrid simulation, load-pattern analysis, and surrogate agent"
+requires-python = ">=3.11"
+dependencies = ["numpy", "pandas", "scikit-learn", "openpyxl", "joblib"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

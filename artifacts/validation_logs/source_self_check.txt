@@ -1,0 +1,18 @@
+COMMAND: F:\Projects\egle\03. Local Battery Agent\.venv\Scripts\python.exe scripts/self_check.py
+EXIT_CODE: 0
+
+STDOUT
+{
+  "database": true,
+  "surrogate": true,
+  "pattern_profile": true,
+  "physics_simulation": true,
+  "llm_optional": {
+    "available": false,
+    "endpoint": "http://127.0.0.1:8081",
+    "model": "Qwen3-4B-GGUF",
+    "proxy_bypass": "http.client.HTTPConnection"
+  }
+}
+
+STDERR

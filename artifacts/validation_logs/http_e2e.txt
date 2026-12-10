@@ -1,0 +1,47 @@
+COMMAND: F:\Projects\egle\03. Local Battery Agent\.venv\Scripts\python.exe scripts/e2e_http_test.py
+EXIT_CODE: 0
+
+STDOUT
+127.0.0.1 - "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - "POST /api/sessions HTTP/1.1" 201 -
+127.0.0.1 - "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - "POST /api/simulate HTTP/1.1" 200 -
+127.0.0.1 - "POST /api/surrogate HTTP/1.1" 200 -
+127.0.0.1 - "POST /api/upload HTTP/1.1" 200 -
+{
+  "status_public": true,
+  "login": true,
+  "pattern_tool": "load_pattern",
+  "physics_source": "PHYSICS_SIMULATION",
+  "physics_summary": {
+    "daily_grid_import_kwh": 0.0,
+    "peak_grid_import_kw": 0.0,
+    "daily_cost_usd": -16.677400547771033,
+    "renewable_fraction": 0.889632704998795,
+    "unserved_energy_kwh": 0.0,
+    "curtailed_energy_kwh": 0.0,
+    "grid_export_kwh": 416.93501369427577,
+    "load_energy_kwh": 900.0,
+    "pv_energy_kwh": 1217.6044481931913,
+    "physics_source": "deterministic_python_discrete_time_v1"
+  },
+  "surrogate_source": "NEURAL_NETWORK_APPROXIMATION",
+  "surrogate_prediction": {
+    "daily_grid_import_kwh": 116.41748291555587,
+    "peak_grid_import_kw": 18.716101025734908,
+    "daily_cost_usd": -3.604439782177195,
+    "renewable_fraction": 0.8968668601143063,
+    "unserved_energy_kwh": 0.8444192218612407,
+    "result_source": "neural_network_surrogate_approximation",
+    "model_version": "1.0.0"
+  },
+  "upload_retrain": {
+    "ok": true,
+    "upload_id": "3ee31327baac43d8b16a35763a056409",
+    "training_rows": 240
+  }
+}
+HTTP_E2E_OK
+
+STDERR

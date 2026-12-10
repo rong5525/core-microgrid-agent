@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "created_at": "2026-12-10T03:37:27.142703+00:00",
+  "source": "synthetic_demo_python_physics_simulation",
+  "synthetic_demo": true,
+  "training_rows": 4800,
+  "test_rows": 1200,
+  "features": [
+    "daily_load_kwh",
+    "load_peak_factor",
+    "weekend_factor",
+    "temperature_c",
+    "pv_capacity_kw",
+    "solar_factor",
+    "battery_capacity_kwh",
+    "battery_power_kw",
+    "initial_soc",
+    "min_soc",
+    "max_soc",
+    "roundtrip_efficiency",
+    "import_price_usd_kwh",
+    "peak_price_multiplier",
+    "export_price_usd_kwh",
+    "grid_limit_kw",
+    "is_weekend",
+    "control_mode_code"
+  ],
+  "feature_transform": "raw_plus_12_physics_informed_derived_features_v1",
+  "targets": [
+    "daily_grid_import_kwh",
+    "peak_grid_import_kw",
+    "daily_cost_usd",
+    "renewable_fraction",
+    "unserved_energy_kwh"
+  ],
+  "metrics": {
+    "daily_grid_import_kwh": {
+      "mae": 34.66856739072363,
+      "rmse": 47.776889219399735,
+      "r2": 0.9868470321907468
+    },
+    "peak_grid_import_kw": {
+      "mae": 6.114890292842697,
+      "rmse": 10.9311088228975,
+      "r2": 0.9565626853556028
+    },
+    "daily_cost_usd": {
+      "mae": 16.141756804998664,
+      "rmse": 23.146325880272205,
+      "r2": 0.9803459803565596
+    },
+    "renewable_fraction": {
+      "mae": 0.027253921879922947,
+      "rmse": 0.041452122781987386,
+      "r2": 0.9662570877473023
+    },
+    "unserved_energy_kwh": {
+      "mae": 3.335093679236328,
+      "rmse": 10.516094934355586,
+      "r2": 0.9394211389913578
+    }
+  },
+  "random_seed": 20261209,
+  "model": "sklearn.neural_network.MLPRegressor",
+  "iterations": 128
+}
