@@ -40,10 +40,10 @@ def main() -> None:
     pages_status, pages = request(token, "POST", base + "/pages", {"source": {"branch": "main", "path": "/docs"}})
     if pages_status in (409, 422):
         pages_status, pages = request(token, "PUT", base + "/pages", {"source": {"branch": "main", "path": "/docs"}, "cname": "core.yuhong.li"})
-    rel_status, release = request(token, "POST", base + "/releases", {"tag_name": "v1.0.0", "target_commitish": "main", "name": "CORE Microgrid Local Agent v1.0.0", "body": "Windows one-dir release. All bundled datasets are synthetic demos. See MODEL_CARD.md and MATLAB_STATUS.md for metrics and execution provenance.", "draft": False, "prerelease": False})
+    rel_status, release = request(token, "POST", base + "/releases", {"tag_name": "v2.0.0", "target_commitish": "main", "name": "CORE Community Load Intelligence & Microgrid Surrogate v2.0.0", "body": "Windows one-dir release with a measured-public-data load atlas, four proposal archetypes, a deterministic 15-minute multi-house microgrid (PV, battery, fuel cell, diesel, grid and outage), an 8,000-case multi-output neural surrogate, and 23 bilingual proposal figures. Public raw data, live databases, logs, uploads and credentials are excluded. See the bilingual evidence pack, MODEL_CARD.md and MATLAB_STATUS.md for metrics and execution boundaries.", "draft": False, "prerelease": False})
     if rel_status == 422:
-        rel_status, release = request(token, "GET", base + "/releases/tags/v1.0.0")
-    zip_path = ROOT / "release/COREMicrogridAgent-1.0.0-windows-x64.zip"
+        rel_status, release = request(token, "GET", base + "/releases/tags/v2.0.0")
+    zip_path = ROOT / "release/COREMicrogridAgent-2.0.0-windows-x64.zip"
     assets = release.get("assets", [])
     asset = next((a for a in assets if a.get("name") == zip_path.name), None)
     upload_status = "existing"
