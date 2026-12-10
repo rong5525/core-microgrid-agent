@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "core-microgrid-agent"
-version = "1.0.0"
+version = "2.0.0"
 description = "Local-first microgrid simulation, load-pattern analysis, and surrogate agent"
 requires-python = ">=3.11"
 dependencies = ["numpy", "pandas", "scikit-learn", "openpyxl", "joblib"]

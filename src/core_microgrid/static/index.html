@@ -1,18 +1,20 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CORE Microgrid Local Agent</title><link rel="stylesheet" href="/app.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CORE Microgrid Local Agent</title><link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/community.css"></head>
 <body>
   <header><div><span class="eyebrow">LOCAL-FIRST ENERGY INTELLIGENCE</span><h1>CORE Microgrid Agent</h1></div><div id="statusPill" class="pill">checking…</div></header>
   <main>
     <section id="loginPanel" class="card narrow"><h2>管理员登录</h2><p>数值由确定性物理工具或已验证的神经网络代理计算，本地大模型只组织语言。</p><form id="loginForm"><label>用户名<input id="username" autocomplete="username" required></label><label>密码<input id="password" type="password" autocomplete="current-password" required></label><button>登录</button></form><p id="loginError" class="error"></p></section>
     <div id="appPanel" hidden>
-      <nav><button class="tab active" data-tab="chat">Agent</button><button class="tab" data-tab="simulate">物理仿真</button><button class="tab" data-tab="surrogate">代理预测</button><button class="tab" data-tab="data">数据与 Pattern</button><button class="tab" data-tab="status">状态</button><button id="logout" class="ghost">退出</button></nav>
+      <nav><button class="tab active" data-tab="chat">Agent</button><button class="tab" data-tab="simulate">物理仿真</button><button class="tab" data-tab="surrogate">代理预测</button><button class="tab" data-tab="community">社区 Microgrid</button><button class="tab" data-tab="proposal">Proposal 图册</button><button class="tab" data-tab="data">数据与 Pattern</button><button class="tab" data-tab="status">状态</button><button id="logout" class="ghost">退出</button></nav>
       <section id="tab-chat" class="workspace tabview">
         <aside class="card"><div class="row"><h3>会话</h3><button id="newSession" class="small">新建</button></div><div id="sessions"></div></aside>
-        <div class="card chatbox"><div id="messages"><div class="notice">示例：分析当前负荷 pattern；运行负荷 900 kWh、PV 250 kW、电池 400 kWh 的物理仿真；用 surrogate 预测同一场景。</div></div><form id="chatForm"><textarea id="chatInput" placeholder="询问 pattern、物理仿真或神经网络近似…" required></textarea><button>发送</button></form></div>
+        <div class="card chatbox"><div class="promptbar" aria-label="演示问题"><button class="promptchip">请用公开数据总结四类社区用户画像和用电原型</button><button class="promptchip">哪些家庭具有夜间充电或类 EV 特征？为什么这只是筛查？</button><button class="promptchip">运行社区物理仿真：12户，90 kW PV，180 kWh 电池，25 kW 燃料电池，45 kW 柴油机，17点停电5小时</button><button class="promptchip">用社区 surrogate 预测同一工况，并和物理真值区分</button></div><div id="messages"><div class="notice">选择上方演示问题，或直接询问 pattern、社区物理仿真和神经网络代理结果。</div></div><form id="chatForm"><textarea id="chatInput" placeholder="询问 pattern、物理仿真或神经网络近似…" required></textarea><button>发送</button></form></div>
       </section>
       <section id="tab-simulate" class="card tabview" hidden><h2>24 小时确定性物理仿真</h2><p class="badge physics">PHYSICS_SIMULATION</p><form id="simForm" class="gridform"></form><button id="runSim">运行能量平衡</button><pre id="simResult"></pre></section>
       <section id="tab-surrogate" class="card tabview" hidden><h2>神经网络多输出近似</h2><p class="badge ml">NEURAL_NETWORK_APPROXIMATION</p><p>用于快速筛选，不替代物理仿真。</p><form id="surForm" class="gridform"></form><button id="runSur">运行代理预测</button><pre id="surResult"></pre></section>
+      <section id="tab-community" class="card tabview" hidden><h2>多户社区微电网</h2><p>4 类实测负荷原型＋PV＋Battery＋Fuel Cell＋Diesel＋Grid，15 分钟能量平衡。</p><form id="communityForm" class="gridform"></form><div class="actionrow"><button id="runCommunity">运行物理真值</button><button id="runCommunitySur" class="orange">运行神经网络近似</button></div><pre id="communityResult"></pre></section>
+      <section id="tab-proposal" class="card tabview" hidden><h2>Proposal 候选图册</h2><p>每张图均区分公开实测数据、物理仿真真值与神经网络近似。</p><button id="loadFigures">加载图册</button><div id="figureGallery" class="gallery"></div></section>
       <section id="tab-data" class="card tabview" hidden><h2>上传用电时序并版本化重训</h2><p>支持 CSV/XLSX，至少包含 timestamp 与 load_kw，可选 temperature_c。上传数据只保存在本机 runtime，不进入 Git 或发行包。</p><form id="uploadForm"><input id="uploadFile" type="file" accept=".csv,.xlsx,.xls" required><button>分析并重训</button></form><div id="uploadProgress"></div><pre id="patternResult"></pre></section>
       <section id="tab-status" class="card tabview" hidden><h2>运行状态</h2><button id="refreshStatus">刷新</button><pre id="statusResult"></pre></section>
     </div>

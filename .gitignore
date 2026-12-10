@@ -17,4 +17,7 @@ tenant_data/
 *.zip
 matlab/*.slx
 matlab/results/
+research/public_data/raw/
+research/public_data/cache/
+reports/rendered/
 

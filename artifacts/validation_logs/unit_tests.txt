@@ -1,9 +1,11 @@
-COMMAND: F:\Projects\egle\03. Local Battery Agent\.venv\Scripts\python.exe -m unittest discover -s tests -v
+COMMAND: F:\Projects\agent_projects\core_microgrid_agent\.venv\Scripts\python.exe -m unittest discover -s tests -v
 EXIT_CODE: 0
 
 STDOUT
 
 STDERR
+test_community_energy_balance_with_outage (test_core.CommunityPhysicsTests.test_community_energy_balance_with_outage) ... ok
+test_grid_outage_blocks_import (test_core.CommunityPhysicsTests.test_grid_outage_blocks_import) ... ok
 test_pattern_fields (test_core.PatternTests.test_pattern_fields) ... ok
 test_energy_balance_and_nonnegative (test_core.PhysicsTests.test_energy_balance_and_nonnegative) ... ok
 test_zero_assets (test_core.PhysicsTests.test_zero_assets) ... ok
@@ -11,6 +13,6 @@ test_pbkdf2_and_setup_lock (test_core.SecurityTests.test_pbkdf2_and_setup_lock) 
 test_artifact_and_metrics (test_model.ModelTests.test_artifact_and_metrics) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.735s
+Ran 7 tests in 0.586s
 
 OK

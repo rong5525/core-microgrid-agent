@@ -1,0 +1,10 @@
+id,source,year,evidence_type,representation_or_method,role_in_delivery,url
+L1,"Tindemans, Low Carbon London smart meter data (refactored)",2023,Measured dataset,"Half-hourly anonymous household profiles",London community archetypes,https://doi.org/10.4121/fbbe775b-48d8-469f-a39b-b64488bfd6fd.v1
+L2,"Ausgrid Solar Home Electricity Data",2014,Measured dataset,"Half-hourly household consumption and gross PV",Cross-region behavior and PV/load ratios,https://www.ausgrid.com.au/Industry/Our-Research/Data-to-share/Solar-home-electricity-data
+L3,"UCI Individual Household Electric Power Consumption",2012,Measured dataset,"One-minute long-duration household power",Temperature and anomaly case study,https://doi.org/10.24432/C58K54
+L4,"Murray et al., REFIT",2017,Measured dataset paper,"Aggregate and appliance-level UK household load",Contextual cross-check; official download was inaccessible,https://doi.org/10.1038/sdata.2016.122
+L5,"McLoughlin et al., clustering approach",2015,Peer-reviewed method,"Load-profile clustering and household characterization",Supports archetype representation,https://doi.org/10.1016/j.apenergy.2014.12.039
+L6,"Ryu et al., deep convolutional autoencoder",2018,Peer-reviewed method,"Deep latent representation plus clustering",Supports neural load-shape embedding,https://doi.org/10.1109/SmartGridComm.2018.8587454
+L7,"Rigorous standalone review of residential load profiles",2023,Peer-reviewed review,"Taxonomy of data preprocessing and clustering",Method and limitation framing,https://doi.org/10.3390/en16104072
+L8,"MathWorks remote microgrid example",2026,Official technical reference,"PV diesel BESS microgrid architecture and supervisory control",Simulink architecture reference,https://www.mathworks.com/help/simscape-electrical/ug/design-operate-control-remote-microgrid.html
+L9,"Real-Time Surrogate Modeling for Fast Transient Prediction",2026,Preprint,"CNN and LightGBM surrogate modeling",Recent context only; not used as validation,https://arxiv.org/abs/2603.29255

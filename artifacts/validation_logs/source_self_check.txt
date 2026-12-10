@@ -1,4 +1,4 @@
-COMMAND: F:\Projects\egle\03. Local Battery Agent\.venv\Scripts\python.exe scripts/self_check.py
+COMMAND: F:\Projects\agent_projects\core_microgrid_agent\.venv\Scripts\python.exe scripts/self_check.py
 EXIT_CODE: 0
 
 STDOUT
@@ -7,6 +7,9 @@ STDOUT
   "surrogate": true,
   "pattern_profile": true,
   "physics_simulation": true,
+  "community_surrogate": true,
+  "community_physics": true,
+  "public_pattern_atlas": true,
   "llm_optional": {
     "available": false,
     "endpoint": "http://127.0.0.1:8081",

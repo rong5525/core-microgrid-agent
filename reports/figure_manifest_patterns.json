@@ -1,0 +1,74 @@
+[
+  {
+    "number": 1,
+    "file": "reports\\figures\\Fig01_public_dataset_scope.png",
+    "title_en": "Public measured-data scope",
+    "title_zh": "公开实测数据范围"
+  },
+  {
+    "number": 2,
+    "file": "reports\\figures\\Fig02_dataset_mean_profiles.png",
+    "title_en": "Cross-dataset mean daily profiles",
+    "title_zh": "跨数据集平均日负荷曲线"
+  },
+  {
+    "number": 3,
+    "file": "reports\\figures\\Fig03_neural_embedding.png",
+    "title_en": "Neural load-shape embedding",
+    "title_zh": "神经网络负荷形态嵌入"
+  },
+  {
+    "number": 4,
+    "file": "reports\\figures\\Fig04_learned_archetypes.png",
+    "title_en": "Learned load archetypes",
+    "title_zh": "学习得到的用电习惯类型"
+  },
+  {
+    "number": 5,
+    "file": "reports\\figures\\Fig05_load_shape_heatmap.png",
+    "title_en": "Household load-shape atlas",
+    "title_zh": "家庭负荷形态图谱"
+  },
+  {
+    "number": 6,
+    "file": "reports\\figures\\Fig06_archetype_radar.png",
+    "title_en": "Archetype behavioral signatures",
+    "title_zh": "各类用户行为特征雷达图"
+  },
+  {
+    "number": 7,
+    "file": "reports\\figures\\Fig07_peak_hour_distribution.png",
+    "title_en": "Peak-hour distribution",
+    "title_zh": "峰值时段分布"
+  },
+  {
+    "number": 8,
+    "file": "reports\\figures\\Fig08_weekday_weekend_ratio.png",
+    "title_en": "Weekday/weekend contrast",
+    "title_zh": "工作日与周末差异"
+  },
+  {
+    "number": 9,
+    "file": "reports\\figures\\Fig09_energy_load_factor.png",
+    "title_en": "Energy and load factor",
+    "title_zh": "日用电量与负荷率"
+  },
+  {
+    "number": 10,
+    "file": "reports\\figures\\Fig10_night_load_signature.png",
+    "title_en": "Night-load / EV-like signature",
+    "title_zh": "夜间充电／类 EV 特征（筛查）"
+  },
+  {
+    "number": 11,
+    "file": "reports\\figures\\Fig11_temperature_response.png",
+    "title_en": "Temperature sensitivity",
+    "title_zh": "温度敏感性"
+  },
+  {
+    "number": 12,
+    "file": "reports\\figures\\Fig12_anomaly_days.png",
+    "title_en": "Anomalous consumption days",
+    "title_zh": "异常用电日期"
+  }
+]

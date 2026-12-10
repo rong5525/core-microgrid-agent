@@ -14,7 +14,9 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from .agent import MicrogridAgent, ModelRegistry, scenario_from_payload
+from .agent import MicrogridAgent, ModelRegistry, community_from_payload, scenario_from_payload
+from .community import simulate_community
+from .community_ml import predict_community
 from .db import Database
 from .llm import LocalLLM
 from .ml import generate_and_train, predict
@@ -108,12 +110,23 @@ class CoreHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _serve_figure(self, name: str) -> None:
+        root = (self.server.state.root / "reports/figures").resolve()
+        target = (root / Path(name).name).resolve()
+        if target.parent != root or target.suffix.lower() != ".png" or not target.is_file():
+            self._error(404, "Figure not found."); return
+        body = target.read_bytes(); self.send_response(200); self.send_header("Content-Type", "image/png")
+        self.send_header("Content-Length", str(len(body))); self.send_header("Cache-Control", "public, max-age=3600")
+        self.send_header("X-Content-Type-Options", "nosniff"); self.end_headers(); self.wfile.write(body)
+
     def do_GET(self) -> None:
         try:
             path = urlparse(self.path).path
-            if path in ("/", "/app.css", "/app.js"):
+            if path in ("/", "/app.css", "/community.css", "/app.js"):
                 self._serve_static(path)
                 return
+            if path.startswith("/proposal/figures/"):
+                self._serve_figure(path.rsplit("/", 1)[-1]); return
             if path == "/health":
                 self._json(200, {"ok": True, "service": "CORE Microgrid Local Agent"})
                 return
@@ -130,6 +143,15 @@ class CoreHandler(BaseHTTPRequestHandler):
                 self._json(200, {"ok": True, "messages": self.server.state.db.history(user, chat_id)})
             elif path == "/api/patterns":
                 self._json(200, {"ok": True, "profile": self.server.state.registry.profile})
+            elif path == "/api/research/patterns":
+                self._json(200, {"ok": True, "result_source": "PUBLIC_MEASURED_DATA_PLUS_NEURAL_AUTOENCODER",
+                                 "archetypes": self.server.state.registry.archetype_summary})
+            elif path == "/api/research/figures":
+                manifests = []
+                for name in ("figure_manifest_patterns.json", "figure_manifest_microgrid.json"):
+                    p = self.server.state.root / "reports" / name
+                    if p.exists(): manifests.extend(json.loads(p.read_text(encoding="utf-8")))
+                self._json(200, {"ok": True, "figures": manifests})
             else:
                 self._error(404, "Not found.")
         except Exception as exc:
@@ -189,6 +211,17 @@ class CoreHandler(BaseHTTPRequestHandler):
                     return
                 s = scenario_from_payload(self._json_body())
                 self._json(200, {"ok": True, "result_source": "NEURAL_NETWORK_APPROXIMATION", "scenario": asdict(s), "prediction": predict(self.server.state.registry.bundle, s)})
+            elif path == "/api/community/simulate":
+                s = community_from_payload(self._json_body())
+                result = simulate_community(s, self.server.state.registry.archetypes)
+                self._json(200, {"ok": True, "result_source": "PHYSICS_SIMULATION", "scenario": result["scenario"],
+                                 "summary": result["summary"], "timeseries": result["timeseries"].round(6).to_dict(orient="records")})
+            elif path == "/api/community/surrogate":
+                if not self.server.state.registry.community_bundle:
+                    self._error(503, "Community surrogate unavailable."); return
+                s = community_from_payload(self._json_body())
+                self._json(200, {"ok": True, "result_source": "NEURAL_NETWORK_APPROXIMATION", "scenario": asdict(s),
+                                 "prediction": predict_community(self.server.state.registry.community_bundle, s)})
             elif path == "/api/upload":
                 self._handle_upload(user)
             else:

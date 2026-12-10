@@ -10,6 +10,7 @@ from .db import Database
 from .paths import app_root, ensure_runtime
 from .server import build_state, serve
 from .simulation import Scenario, simulate_day
+from .community import CommunityScenario, simulate_community
 
 
 def load_config(root: Path) -> dict:
@@ -21,9 +22,13 @@ def self_check(root: Path) -> int:
     ensure_runtime(root)
     state = build_state(root, load_config(root))
     result = simulate_day(Scenario())["summary"]
+    community = simulate_community(CommunityScenario(), state.registry.archetypes)["summary"]
     checks = {
         "database": state.db.path.exists(), "surrogate": bool(state.registry.bundle), "pattern_profile": bool(state.registry.profile),
         "physics_simulation": result["daily_grid_import_kwh"] >= 0 and result["unserved_energy_kwh"] >= 0,
+        "community_surrogate": bool(state.registry.community_bundle),
+        "community_physics": community["grid_import_kwh"] >= 0 and community["unserved_energy_kwh"] >= 0,
+        "public_pattern_atlas": bool(state.registry.archetype_summary),
         "llm_optional": state.llm.status(),
     }
     print(json.dumps(checks, indent=2, ensure_ascii=False))

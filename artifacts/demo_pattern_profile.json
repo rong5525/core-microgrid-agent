@@ -18,8 +18,8 @@
   "weekend_mean_kw": 119.56160616729903,
   "weekend_difference_percent": -12.71045847116815,
   "temperature_sensitivity": {
-    "hot_kw_per_c": 2.9641262372537023,
-    "cold_kw_per_c": 1.3241299547563652,
+    "hot_kw_per_c": 2.9641262372536996,
+    "cold_kw_per_c": 1.3241299547563696,
     "method": "piecewise_OLS_16C_24C"
   },
   "ev_or_night_charging": {

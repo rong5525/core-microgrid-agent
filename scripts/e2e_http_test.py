@@ -34,10 +34,19 @@ def main() -> None:
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         root = Path(tmp)
         (root / "artifacts").mkdir()
+        (root / "artifacts/community_v2").mkdir()
+        (root / "research/public_data/processed").mkdir(parents=True)
+        (root / "reports/figures").mkdir(parents=True)
         (root / "runtime/uploads").mkdir(parents=True)
         (root / "runtime/models").mkdir(parents=True)
         shutil.copy2(ROOT / "artifacts/surrogate.joblib", root / "artifacts/surrogate.joblib")
         shutil.copy2(ROOT / "artifacts/demo_pattern_profile.json", root / "artifacts/demo_pattern_profile.json")
+        shutil.copy2(ROOT / "artifacts/community_v2/community_surrogate.joblib", root / "artifacts/community_v2/community_surrogate.joblib")
+        for name in ("household_features.csv", "load_archetypes_bilingual.csv", "pattern_model_metrics.json"):
+            shutil.copy2(ROOT / "research/public_data/processed" / name, root / "research/public_data/processed" / name)
+        shutil.copy2(ROOT / "reports/figures/Fig04_learned_archetypes.png", root / "reports/figures/Fig04_learned_archetypes.png")
+        for name in ("figure_manifest_patterns.json", "figure_manifest_microgrid.json"):
+            shutil.copy2(ROOT / "reports" / name, root / "reports" / name)
         db = Database(root / "runtime/app.db")
         test_password = "E2E!" + secrets.token_urlsafe(22)
         db.bootstrap_admin("coreadmin", test_password)
@@ -54,9 +63,22 @@ def main() -> None:
             _, created = request(conn, "POST", "/api/sessions", {}, cookie)
             chat_id = created["id"]
             _, checks["pattern_query"] = request(conn, "POST", "/api/chat", {"session_id": chat_id, "message": "请分析当前 load pattern、基荷和峰值时段"}, cookie)
+            _, checks["public_pattern_query"] = request(conn, "POST", "/api/chat", {"session_id": chat_id, "message": "请用公开数据总结四类社区用户画像和用电原型"}, cookie)
+            _, checks["community_physics_query"] = request(conn, "POST", "/api/chat", {"session_id": chat_id, "message": "运行社区物理仿真：12户，90 kW PV，180 kWh 电池，25 kW 燃料电池，45 kW 柴油机，17点停电5小时"}, cookie)
+            _, checks["community_surrogate_query"] = request(conn, "POST", "/api/chat", {"session_id": chat_id, "message": "用社区 surrogate 预测同一工况：12户，90 kW PV，180 kWh 电池，25 kW 燃料电池，45 kW 柴油机，17点停电5小时"}, cookie)
             scenario = {"daily_load_kwh": 900, "pv_capacity_kw": 240, "battery_capacity_kwh": 400, "grid_limit_kw": 180}
             _, checks["physics_simulation"] = request(conn, "POST", "/api/simulate", scenario, cookie)
             _, checks["surrogate_prediction"] = request(conn, "POST", "/api/surrogate", scenario, cookie)
+            _, checks["public_patterns"] = request(conn, "GET", "/api/research/patterns", None, cookie)
+            _, checks["proposal_figures"] = request(conn, "GET", "/api/research/figures", None, cookie)
+            community = {
+                "houses": 12, "mean_house_daily_kwh": 24, "pv_capacity_kw": 90,
+                "battery_capacity_kwh": 180, "fuel_cell_capacity_kw": 25,
+                "diesel_capacity_kw": 45, "outage_start_hour": 17,
+                "outage_duration_h": 5, "control_mode": "resilience",
+            }
+            _, checks["community_physics"] = request(conn, "POST", "/api/community/simulate", community, cookie)
+            _, checks["community_surrogate"] = request(conn, "POST", "/api/community/surrogate", community, cookie)
             demo = (ROOT / "data/templates/USER_LOAD_SYNTHETIC_DEMO.csv").read_bytes()
             boundary = "----COREAgentE2E2026"
             multipart = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"demo.csv\"\r\nContent-Type: text/csv\r\n\r\n".encode() + demo + f"\r\n--{boundary}--\r\n".encode())
@@ -65,13 +87,29 @@ def main() -> None:
             assert checks["physics_simulation"]["result_source"] == "PHYSICS_SIMULATION"
             assert checks["surrogate_prediction"]["result_source"] == "NEURAL_NETWORK_APPROXIMATION"
             assert checks["pattern_query"]["tool_result"]["tool"] == "load_pattern"
+            assert checks["public_pattern_query"]["tool_result"]["tool"] == "public_pattern_atlas"
+            assert checks["community_physics_query"]["tool_result"]["tool"] == "community_simulation"
+            assert checks["community_surrogate_query"]["tool_result"]["tool"] == "community_surrogate"
+            assert checks["community_physics"]["result_source"] == "PHYSICS_SIMULATION"
+            assert checks["community_surrogate"]["result_source"] == "NEURAL_NETWORK_APPROXIMATION"
+            assert len(checks["public_patterns"]["archetypes"]) == 4
+            assert len(checks["proposal_figures"]["figures"]) >= 23
             summary = {
                 "status_public": checks["status_public"]["ok"], "login": checks["login"]["ok"],
                 "pattern_tool": checks["pattern_query"]["tool_result"]["tool"],
+                "public_pattern_tool": checks["public_pattern_query"]["tool_result"]["tool"],
+                "community_physics_chat_tool": checks["community_physics_query"]["tool_result"]["tool"],
+                "community_surrogate_chat_tool": checks["community_surrogate_query"]["tool_result"]["tool"],
                 "physics_source": checks["physics_simulation"]["result_source"],
                 "physics_summary": checks["physics_simulation"]["summary"],
                 "surrogate_source": checks["surrogate_prediction"]["result_source"],
                 "surrogate_prediction": checks["surrogate_prediction"]["prediction"],
+                "public_archetypes": len(checks["public_patterns"]["archetypes"]),
+                "proposal_figures": len(checks["proposal_figures"]["figures"]),
+                "community_physics_source": checks["community_physics"]["result_source"],
+                "community_physics_summary": checks["community_physics"]["summary"],
+                "community_surrogate_source": checks["community_surrogate"]["result_source"],
+                "community_surrogate_prediction": checks["community_surrogate"]["prediction"],
                 "upload_retrain": checks["upload_retrain"],
             }
             print(json.dumps(summary, ensure_ascii=True, indent=2))

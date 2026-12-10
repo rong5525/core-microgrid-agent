@@ -1,0 +1,68 @@
+[
+  {
+    "number": 13,
+    "file": "reports\\figures\\Fig13_community_microgrid_architecture.png",
+    "title_en": "Community microgrid architecture",
+    "title_zh": "社区微电网系统架构"
+  },
+  {
+    "number": 14,
+    "file": "reports\\figures\\Fig14_representative_dispatch.png",
+    "title_en": "Representative dispatch",
+    "title_zh": "典型工况调度结果"
+  },
+  {
+    "number": 15,
+    "file": "reports\\figures\\Fig15_supply_mix.png",
+    "title_en": "Energy supply mix",
+    "title_zh": "能源供应构成"
+  },
+  {
+    "number": 16,
+    "file": "reports\\figures\\Fig16_outage_resilience.png",
+    "title_en": "Outage resilience",
+    "title_zh": "停电韧性与电池状态"
+  },
+  {
+    "number": 17,
+    "file": "reports\\figures\\Fig17_scenario_comparison.png",
+    "title_en": "Operating-condition comparison",
+    "title_zh": "不同运行工况对比"
+  },
+  {
+    "number": 18,
+    "file": "reports\\figures\\Fig18_surrogate_training_curve.png",
+    "title_en": "Surrogate training curve",
+    "title_zh": "代理模型训练曲线"
+  },
+  {
+    "number": 19,
+    "file": "reports\\figures\\Fig19_surrogate_r2.png",
+    "title_en": "Held-out R² by output",
+    "title_zh": "各输出测试集 R²"
+  },
+  {
+    "number": 20,
+    "file": "reports\\figures\\Fig20_surrogate_parity.png",
+    "title_en": "Surrogate parity plots",
+    "title_zh": "物理真值与代理预测一致性"
+  },
+  {
+    "number": 21,
+    "file": "reports\\figures\\Fig21_surrogate_residuals.png",
+    "title_en": "Prediction residuals",
+    "title_zh": "代理模型预测残差"
+  },
+  {
+    "number": 22,
+    "file": "reports\\figures\\Fig22_surrogate_speedup.png",
+    "title_en": "Measured surrogate speedup",
+    "title_zh": "代理模型实测速率提升"
+  },
+  {
+    "number": 23,
+    "file": "reports\\figures\\Fig23_sizing_sensitivity.png",
+    "title_en": "PV–battery sizing sensitivity",
+    "title_zh": "光伏与电池容量敏感性"
+  }
+]

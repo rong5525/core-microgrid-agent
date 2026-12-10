@@ -1,0 +1,48 @@
+{
+  "created_at": "2026-12-10T07:15:15.113617+00:00",
+  "datasets": {
+    "London_LCL": {
+      "population_homes": 4443,
+      "analyzed_homes": 512,
+      "resolution": "30 min",
+      "period": "2013",
+      "measured": true,
+      "doi": "10.4121/fbbe775b-48d8-469f-a39b-b64488bfd6fd.v1",
+      "license": "CC BY 4.0",
+      "sha256": "bce91566326674d82ad3afd1b8cf73f5852f4fdbc0a1bbbfc5120b0ecf22b919"
+    },
+    "Ausgrid_PV": {
+      "population_homes": 300,
+      "analyzed_homes": 300,
+      "resolution": "30 min",
+      "period": "2012-07 to 2013-06",
+      "measured": true,
+      "includes_gross_pv": true,
+      "source": "Ausgrid Solar Home Electricity Data",
+      "license": "public research dataset; see included notes",
+      "sha256": "5a766f52b6c8b3b72730380f4422e478934bc94640a4b089dd0e0e3c055c5d82"
+    },
+    "UCI_France": {
+      "population_homes": 1,
+      "analyzed_homes": 1,
+      "resolution": "1 min aggregated to hourly",
+      "period": "2006-12 to 2010-11",
+      "measured": true,
+      "doi": "10.24432/C58K54",
+      "license": "CC BY 4.0",
+      "sha256": "9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff"
+    },
+    "OpenMeteo": {
+      "source": "Open-Meteo Historical Weather API",
+      "used_for": "UCI temperature sensitivity",
+      "rows": 34168
+    },
+    "REFIT": {
+      "status": "discovered_not_used",
+      "reason": "official direct download returned HTTP 403 in this run",
+      "doi": "10.1038/sdata.2016.122"
+    }
+  },
+  "sampling_note": "London uses a deterministic evenly spaced sample of 512 of 4,443 columns; Ausgrid uses all 300 homes; UCI uses its single measured household.",
+  "privacy": "Only anonymous public identifiers and aggregate statistics are processed; raw data are excluded from Git."
+}

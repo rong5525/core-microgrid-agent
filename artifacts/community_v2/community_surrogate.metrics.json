@@ -1,0 +1,129 @@
+{
+  "version": "2.0.0",
+  "created_at": "2026-12-10T07:23:04.786607+00:00",
+  "model": "sklearn MLPRegressor multi-output neural surrogate",
+  "training_rows": 6400,
+  "test_rows": 1600,
+  "features": [
+    "houses",
+    "mean_house_daily_kwh",
+    "archetype_1_share",
+    "archetype_2_share",
+    "archetype_3_share",
+    "archetype_4_share",
+    "temperature_c",
+    "solar_factor",
+    "pv_capacity_kw",
+    "battery_capacity_kwh",
+    "battery_power_kw",
+    "initial_soc",
+    "min_soc",
+    "max_soc",
+    "battery_roundtrip_efficiency",
+    "fuel_cell_capacity_kw",
+    "fuel_cell_dispatch_fraction",
+    "fuel_cell_efficiency",
+    "hydrogen_price_usd_kg",
+    "diesel_capacity_kw",
+    "diesel_min_load_fraction",
+    "diesel_price_usd_l",
+    "grid_limit_kw",
+    "outage_start_hour",
+    "outage_duration_h",
+    "import_price_usd_kwh",
+    "peak_price_multiplier",
+    "export_price_usd_kwh",
+    "critical_load_fraction",
+    "reserve_soc",
+    "control_mode_code"
+  ],
+  "derived_features": 16,
+  "targets": [
+    "grid_import_kwh",
+    "peak_grid_import_kw",
+    "operating_cost_usd",
+    "renewable_fraction",
+    "unserved_energy_kwh",
+    "curtailed_energy_kwh",
+    "diesel_energy_kwh",
+    "diesel_fuel_l",
+    "fuel_cell_energy_kwh",
+    "hydrogen_kg",
+    "battery_throughput_kwh",
+    "co2_kg"
+  ],
+  "iterations": 86,
+  "random_seed": 20261210,
+  "metrics": {
+    "grid_import_kwh": {
+      "mae": 50.70238722661865,
+      "rmse": 74.88428526530068,
+      "r2": 0.9533095574461223
+    },
+    "peak_grid_import_kw": {
+      "mae": 4.138857747948723,
+      "rmse": 6.202747912235991,
+      "r2": 0.9486645736852289
+    },
+    "operating_cost_usd": {
+      "mae": 34.843729236676516,
+      "rmse": 49.068800481817675,
+      "r2": 0.9281781996970067
+    },
+    "renewable_fraction": {
+      "mae": 0.06130588154299089,
+      "rmse": 0.0866083329150556,
+      "r2": 0.9044370360173759
+    },
+    "unserved_energy_kwh": {
+      "mae": 9.878036811757203,
+      "rmse": 28.481634773532665,
+      "r2": 0.8570948790969102
+    },
+    "curtailed_energy_kwh": {
+      "mae": 38.53922014930292,
+      "rmse": 77.47963876448269,
+      "r2": 0.8589999939185664
+    },
+    "diesel_energy_kwh": {
+      "mae": 14.128804243581216,
+      "rmse": 43.87521057126068,
+      "r2": 0.8706630835308259
+    },
+    "diesel_fuel_l": {
+      "mae": 3.5619251658949067,
+      "rmse": 10.6132298917392,
+      "r2": 0.8701106178839241
+    },
+    "fuel_cell_energy_kwh": {
+      "mae": 41.01029039684856,
+      "rmse": 64.39376960294898,
+      "r2": 0.9556091498144484
+    },
+    "hydrogen_kg": {
+      "mae": 2.6087385597822093,
+      "rmse": 4.224572374793451,
+      "r2": 0.9491695772074545
+    },
+    "battery_throughput_kwh": {
+      "mae": 45.74700959557258,
+      "rmse": 66.54058878432724,
+      "r2": 0.800088092883309
+    },
+    "co2_kg": {
+      "mae": 18.813736951241918,
+      "rmse": 30.662386796688093,
+      "r2": 0.9522380619664399
+    }
+  },
+  "truth_source": "deterministic 15-minute Python physics simulation; synthetic scenarios",
+  "result_source": "NEURAL_NETWORK_APPROXIMATION",
+  "benchmark": {
+    "benchmark_cases": 600,
+    "physics_seconds": 0.5477734000014607,
+    "surrogate_seconds": 0.006478900002548471,
+    "physics_cases_per_second": 1095.3434394558042,
+    "surrogate_cases_per_second": 92608.31310314874,
+    "speedup": 84.54728422818602
+  }
+}

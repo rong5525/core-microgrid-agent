@@ -51,6 +51,8 @@ def main() -> None:
     copy_tree(ROOT / "artifacts", app / "artifacts")
     copy_tree(ROOT / "data", app / "data")
     copy_tree(ROOT / "matlab", app / "matlab")
+    copy_tree(ROOT / "research/public_data/processed", app / "research/public_data/processed")
+    copy_tree(ROOT / "reports", app / "reports")
     for name in ("README.md", "MODEL_CARD.md", "MATLAB_STATUS.md", "THIRD_PARTY_NOTICES.md"):
         shutil.copy2(ROOT / name, app / name)
     shutil.copy2(ROOT / "installer/Install.cmd", app / "Install.cmd")
@@ -63,13 +65,13 @@ def main() -> None:
     if hits:
         raise RuntimeError(f"Release cleanliness check failed: {hits}")
     RELEASE.mkdir(parents=True)
-    zip_path = RELEASE / f"{NAME}-1.0.0-windows-x64.zip"
+    zip_path = RELEASE / f"{NAME}-2.0.0-windows-x64.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
         for path in app.rglob("*"):
             if path.is_file():
                 zf.write(path, Path(NAME) / path.relative_to(app))
     digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
-    manifest = {"name": NAME, "version": "1.0.0", "built_at": datetime.now(timezone.utc).isoformat(), "zip": zip_path.name,
+    manifest = {"name": NAME, "version": "2.0.0", "built_at": datetime.now(timezone.utc).isoformat(), "zip": zip_path.name,
                 "sha256": digest, "size_bytes": zip_path.stat().st_size, "cleanliness": {"database": False, "logs": False, "uploads": False, "plaintext_credentials": False}}
     (RELEASE / "release_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(json.dumps(manifest, indent=2))

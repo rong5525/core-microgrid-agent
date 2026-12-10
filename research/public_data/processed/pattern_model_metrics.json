@@ -1,0 +1,30 @@
+{
+  "metrics": {
+    "model": "sklearn MLPRegressor autoencoder (24-18-6-18-24)",
+    "seed": 20261210,
+    "training_homes": 650,
+    "test_homes": 163,
+    "test_mae_normalized_shape": 0.0034912746296351855,
+    "test_r2_normalized_shape": 0.789763478628866,
+    "iterations": 800,
+    "latent_dimensions": 6,
+    "clustering_population": "774 QC-passed community households; 38 spiky profiles and the UCI single-home case study excluded from archetype fitting",
+    "unconstrained_best_clusters": 2,
+    "selection_rule": "K=4 interpretability-constrained candidate atlas after explicit shape-QC; unconstrained silhouette optimum also reported",
+    "selected_clusters": 4,
+    "silhouette_by_k": {
+      "2": 0.34130084442102515,
+      "3": 0.309297441172324,
+      "4": 0.24834442218863978,
+      "5": 0.23085753643170429,
+      "6": 0.21635115707384503
+    },
+    "selected_silhouette": 0.24834442218863978
+  },
+  "temperature": {
+    "hot_kw_per_c": -0.11042121223503071,
+    "cold_kw_per_c": 0.04105919686557474,
+    "rows": 34168,
+    "method": "piecewise OLS at 16C/24C with hour and weekend controls"
+  }
+}

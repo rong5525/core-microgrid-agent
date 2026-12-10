@@ -1,4 +1,4 @@
-COMMAND: F:\Projects\egle\03. Local Battery Agent\.venv\Scripts\python.exe scripts/e2e_http_test.py
+COMMAND: F:\Projects\agent_projects\core_microgrid_agent\.venv\Scripts\python.exe scripts/e2e_http_test.py
 EXIT_CODE: 0
 
 STDOUT
@@ -6,13 +6,23 @@ STDOUT
 127.0.0.1 - "POST /api/login HTTP/1.1" 200 -
 127.0.0.1 - "POST /api/sessions HTTP/1.1" 201 -
 127.0.0.1 - "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - "POST /api/chat HTTP/1.1" 200 -
 127.0.0.1 - "POST /api/simulate HTTP/1.1" 200 -
 127.0.0.1 - "POST /api/surrogate HTTP/1.1" 200 -
+127.0.0.1 - "GET /api/research/patterns HTTP/1.1" 200 -
+127.0.0.1 - "GET /api/research/figures HTTP/1.1" 200 -
+127.0.0.1 - "POST /api/community/simulate HTTP/1.1" 200 -
+127.0.0.1 - "POST /api/community/surrogate HTTP/1.1" 200 -
 127.0.0.1 - "POST /api/upload HTTP/1.1" 200 -
 {
   "status_public": true,
   "login": true,
   "pattern_tool": "load_pattern",
+  "public_pattern_tool": "public_pattern_atlas",
+  "community_physics_chat_tool": "community_simulation",
+  "community_surrogate_chat_tool": "community_surrogate",
   "physics_source": "PHYSICS_SIMULATION",
   "physics_summary": {
     "daily_grid_import_kwh": 0.0,
@@ -28,17 +38,56 @@ STDOUT
   },
   "surrogate_source": "NEURAL_NETWORK_APPROXIMATION",
   "surrogate_prediction": {
-    "daily_grid_import_kwh": 116.41748291555587,
-    "peak_grid_import_kw": 18.716101025734908,
-    "daily_cost_usd": -3.604439782177195,
-    "renewable_fraction": 0.8968668601143063,
-    "unserved_energy_kwh": 0.8444192218612407,
+    "daily_grid_import_kwh": 116.4174829155557,
+    "peak_grid_import_kw": 18.716101025734893,
+    "daily_cost_usd": -3.6044397821772236,
+    "renewable_fraction": 0.8968668601143064,
+    "unserved_energy_kwh": 0.8444192218612434,
     "result_source": "neural_network_surrogate_approximation",
     "model_version": "1.0.0"
   },
+  "public_archetypes": 4,
+  "proposal_figures": 23,
+  "community_physics_source": "PHYSICS_SIMULATION",
+  "community_physics_summary": {
+    "grid_import_kwh": 0.0,
+    "peak_grid_import_kw": 0.0,
+    "operating_cost_usd": 55.807886961976216,
+    "renewable_fraction": 0.6495007821455476,
+    "unserved_energy_kwh": 0.0,
+    "curtailed_energy_kwh": 0.0,
+    "diesel_energy_kwh": 0.0,
+    "diesel_fuel_l": 0.0,
+    "fuel_cell_energy_kwh": 171.14633879782036,
+    "hydrogen_kg": 10.269807308600083,
+    "battery_throughput_kwh": 70.20256405573802,
+    "co2_kg": 10.269807308600083,
+    "load_energy_kwh": 288.0,
+    "pv_energy_kwh": 460.7027388560257,
+    "grid_export_kwh": 273.64651359810796,
+    "outage_hours": 5.0,
+    "result_source": "DETERMINISTIC_PHYSICS_SIMULATION_15MIN_V2"
+  },
+  "community_surrogate_source": "NEURAL_NETWORK_APPROXIMATION",
+  "community_surrogate_prediction": {
+    "grid_import_kwh": 52.839610699832974,
+    "peak_grid_import_kw": 5.249419106029777,
+    "operating_cost_usd": 57.752804687541854,
+    "renewable_fraction": 0.69291676725797,
+    "unserved_energy_kwh": 4.88578845088828,
+    "curtailed_energy_kwh": 30.948625693943924,
+    "diesel_energy_kwh": 1.792991562136283,
+    "diesel_fuel_l": 0.0,
+    "fuel_cell_energy_kwh": 109.55084737916657,
+    "hydrogen_kg": 9.801641414874878,
+    "battery_throughput_kwh": 51.39450807311607,
+    "co2_kg": 15.715336315454792,
+    "result_source": "NEURAL_NETWORK_APPROXIMATION",
+    "model_version": "2.0.0"
+  },
   "upload_retrain": {
     "ok": true,
-    "upload_id": "3ee31327baac43d8b16a35763a056409",
+    "upload_id": "4b0cdd7a1910463bae9067ece020d22a",
     "training_rows": 240
   }
 }

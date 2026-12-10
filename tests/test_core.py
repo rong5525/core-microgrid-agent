@@ -11,6 +11,7 @@ import pandas as pd
 from core_microgrid.db import Database, verify_password, password_hash
 from core_microgrid.patterns import analyze_patterns
 from core_microgrid.simulation import Scenario, simulate_day
+from core_microgrid.community import CommunityScenario, load_archetypes, simulate_community
 
 
 class PhysicsTests(unittest.TestCase):
@@ -35,6 +36,25 @@ class PatternTests(unittest.TestCase):
         p = analyze_patterns(df)
         for key in ("base_load_kw", "peak_hours", "load_factor", "weekend_difference_percent", "temperature_sensitivity", "ev_or_night_charging", "anomaly_periods"):
             self.assertIn(key, p)
+
+
+class CommunityPhysicsTests(unittest.TestCase):
+    def test_community_energy_balance_with_outage(self):
+        s = CommunityScenario(outage_start_hour=16, outage_duration_h=6, grid_limit_kw=35,
+                              pv_capacity_kw=110, battery_capacity_kwh=200,
+                              fuel_cell_capacity_kw=30, diesel_capacity_kw=40,
+                              control_mode="resilience")
+        result = simulate_community(s, load_archetypes())
+        t = result["timeseries"]
+        balance = (t.load_kw + t.battery_charge_kw + t.grid_export_kw + t.curtailment_kw
+                   - t.pv_kw - t.battery_discharge_kw - t.fuel_cell_kw - t.diesel_kw
+                   - t.grid_import_kw - t.unserved_kw)
+        self.assertLess(float(np.abs(balance).max()), 1e-7)
+        self.assertEqual(result["summary"]["result_source"], "DETERMINISTIC_PHYSICS_SIMULATION_15MIN_V2")
+
+    def test_grid_outage_blocks_import(self):
+        t = simulate_community(CommunityScenario(outage_start_hour=10, outage_duration_h=4))["timeseries"]
+        self.assertAlmostEqual(float(t.loc[t.outage.eq(1), "grid_import_kw"].sum()), 0.0, places=8)
 
 
 class SecurityTests(unittest.TestCase):

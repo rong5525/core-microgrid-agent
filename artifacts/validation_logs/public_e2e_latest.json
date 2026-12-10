@@ -5,7 +5,7 @@
   "setup_required": false,
   "llm_available": true,
   "pattern_tool": "load_pattern",
-  "pattern_answer_preview": "当前负荷 pattern 分析结果如下：\n\n- **基荷**：87.65 kW\n- **峰值负荷**：337.04 kW，峰值时段为 8:00、9:00、10:00、16:00、17:00、18:00\n- **工作日平均负荷**：137.0 kW，周末平均负荷：119.6 kW，周末负荷比工作日低 12.71%\n- **温度敏感性**：每升高 1°C，负荷增加 2.96 kW（高温）或减少 1.32 kW（低温）\n- **EV/夜间充电**：检测到 35 天可能的 EV 充电",
+  "pattern_answer_preview": "当前负荷 pattern 分析结果如下：\n\n- **基荷**：87.65 kW\n- **峰值负荷**：337.04 kW，峰值时段为 8:00、9:00、10:00、16:00、17:00、18:00\n- **工作日平均负荷**：137.0 kW，周末平均负荷：119.6 kW，周末负荷比工作日低 12.71%\n- **温度敏感性**：每升高 1°C，负荷增加 2.96 kW（高温）或减少 1.32 kW（低温）\n- **EV 或夜间充电**：检测到 35 天可能的 EV 充",
   "physics_source": "PHYSICS_SIMULATION",
   "physics_summary": {
     "daily_grid_import_kwh": 100.92727136623297,
@@ -21,12 +21,19 @@
   },
   "surrogate_source": "NEURAL_NETWORK_APPROXIMATION",
   "surrogate_prediction": {
-    "daily_grid_import_kwh": 175.31243874569918,
-    "peak_grid_import_kw": 27.802421953010942,
-    "daily_cost_usd": 26.972871446298782,
-    "renewable_fraction": 0.7849640802397553,
-    "unserved_energy_kwh": 0.8160472911953427,
+    "daily_grid_import_kwh": 175.3124387456989,
+    "peak_grid_import_kw": 27.802421953010935,
+    "daily_cost_usd": 26.972871446298697,
+    "renewable_fraction": 0.7849640802397554,
+    "unserved_energy_kwh": 0.8160472911953534,
     "result_source": "neural_network_surrogate_approximation",
     "model_version": "1.0.0"
-  }
+  },
+  "public_archetypes": 4,
+  "proposal_figures": 23,
+  "public_pattern_chat_tool": "public_pattern_atlas",
+  "community_physics_source": "PHYSICS_SIMULATION",
+  "community_physics_chat_tool": "community_simulation",
+  "community_surrogate_source": "NEURAL_NETWORK_APPROXIMATION",
+  "community_surrogate_chat_tool": "community_surrogate"
 }
