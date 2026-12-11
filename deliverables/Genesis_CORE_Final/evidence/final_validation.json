@@ -1,0 +1,48 @@
+{
+  "validated_utc": "2026-12-11T07:39:07.699174+00:00",
+  "passed": true,
+  "checks": [
+    {
+      "label": "unit_tests",
+      "command": [
+        "F:\\Projects\\agent_projects\\core_microgrid_agent\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "output": "test_actual_simulink_policy_evidence_is_routed_and_labeled (test_core.AgentEvidenceTests.test_actual_simulink_policy_evidence_is_routed_and_labeled) ... ok\ntest_community_energy_balance_with_outage (test_core.CommunityPhysicsTests.test_community_energy_balance_with_outage) ... ok\ntest_grid_outage_blocks_import (test_core.CommunityPhysicsTests.test_grid_outage_blocks_import) ... ok\ntest_pattern_fields (test_core.PatternTests.test_pattern_fields) ... ok\ntest_energy_balance_and_nonnegative (test_core.PhysicsTests.test_energy_balance_and_nonnegative) ... ok\ntest_zero_assets (test_core.PhysicsTests.test_zero_assets) ... ok\ntest_pbkdf2_and_setup_lock (test_core.SecurityTests.test_pbkdf2_and_setup_lock) ... ok\ntest_artifact_and_metrics (test_model.ModelTests.test_artifact_and_metrics) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 4.780s\n\nOK\n"
+    },
+    {
+      "label": "source_self_check",
+      "command": [
+        "F:\\Projects\\agent_projects\\core_microgrid_agent\\.venv\\Scripts\\python.exe",
+        "scripts/self_check.py"
+      ],
+      "returncode": 0,
+      "output": "{\n  \"database\": true,\n  \"surrogate\": true,\n  \"pattern_profile\": true,\n  \"physics_simulation\": true,\n  \"community_surrogate\": true,\n  \"community_physics\": true,\n  \"public_pattern_atlas\": true,\n  \"actual_simulink_policy_evidence\": true,\n  \"llm_optional\": {\n    \"available\": false,\n    \"endpoint\": \"http://127.0.0.1:8081\",\n    \"model\": \"Qwen3-4B-GGUF\",\n    \"proxy_bypass\": \"http.client.HTTPConnection\"\n  }\n}\n"
+    },
+    {
+      "label": "http_end_to_end",
+      "command": [
+        "F:\\Projects\\agent_projects\\core_microgrid_agent\\.venv\\Scripts\\python.exe",
+        "scripts/e2e_http_test.py"
+      ],
+      "returncode": 0,
+      "output": "127.0.0.1 - \"GET /api/status HTTP/1.1\" 200 -\n127.0.0.1 - \"POST /api/login HTTP/1.1\" 200 -\n127.0.0.1 - \"POST /api/sessions HTTP/1.1\" 201 -\n127.0.0.1 - \"POST /api/chat HTTP/1.1\" 200 -\n127.0.0.1 - \"POST /api/chat HTTP/1.1\" 200 -\n127.0.0.1 - \"POST /api/chat HTTP/1.1\" 200 -\n127.0.0.1 - \"POST /api/chat HTTP/1.1\" 200 -\n127.0.0.1 - \"POST /api/chat HTTP/1.1\" 200 -\n127.0.0.1 - \"POST /api/simulate HTTP/1.1\" 200 -\n127.0.0.1 - \"POST /api/surrogate HTTP/1.1\" 200 -\n127.0.0.1 - \"GET /api/research/patterns HTTP/1.1\" 200 -\n127.0.0.1 - \"GET /api/research/figures HTTP/1.1\" 200 -\n127.0.0.1 - \"POST /api/community/simulate HTTP/1.1\" 200 -\n127.0.0.1 - \"POST /api/community/surrogate HTTP/1.1\" 200 -\n127.0.0.1 - \"POST /api/upload HTTP/1.1\" 200 -\n{\n  \"status_public\": true,\n  \"login\": true,\n  \"pattern_tool\": \"load_pattern\",\n  \"public_pattern_tool\": \"public_pattern_atlas\",\n  \"community_physics_chat_tool\": \"community_simulation\",\n  \"community_surrogate_chat_tool\": \"community_surrogate\",\n  \"simulink_policy_tool\": \"simulink_policy_evidence\",\n  \"simulink_policy_answer\": \"[\\u5b9e\\u9645 Simulink R2026a \\u8fd0\\u884c\\uff0c\\u4e0d\\u662f\\u795e\\u7ecf\\u7f51\\u7edc\\u8fd1\\u4f3c] \\u672a\\u534f\\u8c03\\uff1a\\u8d2d\\u7535 91.71 kWh\\u3001\\u5cf0\\u503c 5.47 kW\\u3001\\u6210\\u672c $19.49\\uff1b\\u534f\\u8c03\\u540e\\uff1a\\u8d2d\\u7535 91.71 kWh\\u3001\\u5cf0\\u503c 4.74 kW\\u3001\\u6210\\u672c $18.35\\u3002\\u5cf0\\u503c\\u964d\\u4f4e 13.3%\\uff0c\\u6210\\u672c\\u964d\\u4f4e 5.9%\\uff0c\\u65e5\\u8d2d\\u7535\\u53d8\\u5316 -0.000%\\u3002\\u7b56\\u7565\\u4fdd\\u6301\\u6bcf\\u65e5 EV \\u80fd\\u91cf\\u4e0d\\u53d8\\uff0c\\u628a\\u53ef\\u8c03\\u5145\\u7535\\u79fb\\u81f3\\u591c\\u95f4/PV \\u65f6\\u6bb5\\uff0c\\u5e76\\u6267\\u884c\\u793e\\u533a\\u7535\\u6c60 6 kWh \\u5e73\\u8861\\u79fb\\u5cf0\\u3002\\u516c\\u5f00\\u5b9e\\u6d4b\\u66f2\\u7ebf\\u5f62\\u72b6\\u7528\\u4e8e\\u8f93\\u5165\\uff1b\\u7535\\u4ef7\\u548c\\u7b56\\u7565\\u662f\\u5408\\u6210\\u6f14\\u793a\\u5047\\u8bbe\\uff0c\\u56e0\\u6b64\\u8fd9\\u662f\\u53ef\\u590d\\u73b0\\u7684\\u521d\\u6b65\\u653f\\u7b56\\u8bc1\\u636e\\uff0c\\u4e0d\\u662f\\u6700\\u4f18\\u63a7\\u5236\\u7ed3\\u8bba\\u3002\",\n  \"physics_source\": \"PHYSICS_SIMULATION\",\n  \"physics_summary\": {\n    \"daily_grid_import_kwh\": 0.0,\n    \"peak_grid_import_kw\": 0.0,\n    \"daily_cost_usd\": -16.677400547771033,\n    \"renewable_fraction\": 0.889632704998795,\n    \"unserved_energy_kwh\": 0.0,\n    \"curtailed_energy_kwh\": 0.0,\n    \"grid_export_kwh\": 416.93501369427577,\n    \"load_energy_kwh\": 900.0,\n    \"pv_energy_kwh\": 1217.6044481931913,\n    \"physics_source\": \"deterministic_python_discrete_time_v1\"\n  },\n  \"surrogate_source\": \"NEURAL_NETWORK_APPROXIMATION\",\n  \"surrogate_prediction\": {\n    \"daily_grid_import_kwh\": 116.4174829155557,\n    \"peak_grid_import_kw\": 18.716101025734893,\n    \"daily_cost_usd\": -3.6044397821772236,\n    \"renewable_fraction\": 0.8968668601143064,\n    \"unserved_energy_kwh\": 0.8444192218612434,\n    \"result_source\": \"neural_network_surrogate_approximation\",\n    \"model_version\": \"1.0.0\"\n  },\n  \"public_archetypes\": 4,\n  \"proposal_figures\": 23,\n  \"community_physics_source\": \"PHYSICS_SIMULATION\",\n  \"community_physics_summary\": {\n    \"grid_import_kwh\": 0.0,\n    \"peak_grid_import_kw\": 0.0,\n    \"operating_cost_usd\": 55.807886961976216,\n    \"renewable_fraction\": 0.6495007821455476,\n    \"unserved_energy_kwh\": 0.0,\n    \"curtailed_energy_kwh\": 0.0,\n    \"diesel_energy_kwh\": 0.0,\n    \"diesel_fuel_l\": 0.0,\n    \"fuel_cell_energy_kwh\": 171.14633879782036,\n    \"hydrogen_kg\": 10.269807308600083,\n    \"battery_throughput_kwh\": 70.20256405573802,\n    \"co2_kg\": 10.269807308600083,\n    \"load_energy_kwh\": 288.0,\n    \"pv_energy_kwh\": 460.7027388560257,\n    \"grid_export_kwh\": 273.64651359810796,\n    \"outage_hours\": 5.0,\n    \"result_source\": \"DETERMINISTIC_PHYSICS_SIMULATION_15MIN_V2\"\n  },\n  \"community_surrogate_source\": \"NEURAL_NETWORK_APPROXIMATION\",\n  \"community_surrogate_prediction\": {\n    \"grid_import_kwh\": 52.839610699832974,\n    \"peak_grid_import_kw\": 5.249419106029777,\n    \"operating_cost_usd\": 57.752804687541854,\n    \"renewable_fraction\": 0.69291676725797,\n    \"unserved_energy_kwh\": 4.88578845088828,\n    \"curtailed_energy_kwh\": 30.948625693943924,\n    \"diesel_energy_kwh\": 1.792991562136283,\n    \"diesel_fuel_l\": 0.0,\n    \"fuel_cell_energy_kwh\": 109.55084737916657,\n    \"hydrogen_kg\": 9.801641414874878,\n    \"battery_throughput_kwh\": 51.39450807311607,\n    \"co2_kg\": 15.715336315454792,\n    \"result_source\": \"NEURAL_NETWORK_APPROXIMATION\",\n    \"model_version\": \"2.0.0\"\n  },\n  \"upload_retrain\": {\n    \"ok\": true,\n    \"upload_id\": \"089bafc77ef745d5870f8c097647f87f\",\n    \"training_rows\": 240\n  }\n}\nHTTP_E2E_OK\n"
+    },
+    {
+      "label": "release_audit",
+      "command": [
+        "F:\\Projects\\agent_projects\\core_microgrid_agent\\.venv\\Scripts\\python.exe",
+        "scripts/audit_release.py",
+        "release/COREMicrogridAgent-2.0.0-windows-x64.zip"
+      ],
+      "returncode": 0,
+      "output": "{\n  \"archive\": \"COREMicrogridAgent-2.0.0-windows-x64.zip\",\n  \"entries\": 3143,\n  \"size_bytes\": 119928582,\n  \"forbidden\": [],\n  \"credential_named_files\": [],\n  \"clean\": true\n}\n"
+    }
+  ]
+}

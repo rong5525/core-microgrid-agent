@@ -29,6 +29,7 @@ def self_check(root: Path) -> int:
         "community_surrogate": bool(state.registry.community_bundle),
         "community_physics": community["grid_import_kwh"] >= 0 and community["unserved_energy_kwh"] >= 0,
         "public_pattern_atlas": bool(state.registry.archetype_summary),
+        "actual_simulink_policy_evidence": bool(state.registry.simulink_policy_evidence),
         "llm_optional": state.llm.status(),
     }
     print(json.dumps(checks, indent=2, ensure_ascii=False))

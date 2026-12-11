@@ -1,0 +1,18 @@
+{
+  "verified": true,
+  "model": "Qwen3-4B-Q4_K_M.gguf",
+  "model_size_gb": 2.33,
+  "llama_server": "F:\\Projects\\egle\\03. Local Battery Agent\\runtime\\llama\\llama-server.exe",
+  "health": {
+    "available": true,
+    "endpoint": "http://127.0.0.1:8081",
+    "model": "Qwen3-4B-Q4_K_M.gguf",
+    "proxy_bypass": "http.client.HTTPConnection"
+  },
+  "startup_seconds": 8.253,
+  "prompt": "请用两句话总结 Simulink 协调策略的峰值、成本和证据边界。",
+  "tool": "simulink_policy_evidence",
+  "result_source": "ACTUAL_SIMULINK_EXECUTION_R2026A",
+  "answer": "Simulink 协调策略实现了峰值电网进口功率减少13.30%，运营成本降低5.89%，同时能量变化微小。该策略通过平衡社区电池充放电和灵活充电时间，优化了每日电动汽车能源使用。",
+  "proxy_bypass": "http.client.HTTPConnection"
+}

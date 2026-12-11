@@ -16,8 +16,12 @@ tenant_data/
 *.log
 *.zip
 matlab/*.slx
+!matlab/CORE_LearnedPattern_Microgrid.slx
 matlab/results/
 research/public_data/raw/
 research/public_data/cache/
 reports/rendered/
+output/
+scratch/
+deliverables/Genesis_CORE_Final/rendered/
 

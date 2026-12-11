@@ -1,0 +1,8 @@
+ACTUAL SIMULINK EXECUTION
+MATLAB 26.1.0.3346908 (R2026a) Update 5
+Simulink 26.1
+Executed 11-Dec-2026 01:46:19
+Source detailed model (READ ONLY): F:\Projects\core\agent_try\mgp_rongheng_roy_example_01_run.slx
+Companion model: F:\Projects\agent_projects\core_microgrid_agent\matlab\CORE_LearnedPattern_Microgrid.slx
+Inputs: measured public profile shapes; H1 scaled to 12 kWh/day. Tariff and policy are SYNTHETIC DEMO.
+EV houses are explicit component-composition projections, not same-home joint measurements.

@@ -1,0 +1,14 @@
+{
+  "name": "COREMicrogridAgent",
+  "version": "2.0.0",
+  "built_at": "2026-12-11T07:37:44.218774+00:00",
+  "zip": "COREMicrogridAgent-2.0.0-windows-x64.zip",
+  "sha256": "8db5249148e36bca197192622c3332ffa71cb9d330d386be2d9fa2b886c2a4d1",
+  "size_bytes": 119928582,
+  "cleanliness": {
+    "database": false,
+    "logs": false,
+    "uploads": false,
+    "plaintext_credentials": false
+  }
+}

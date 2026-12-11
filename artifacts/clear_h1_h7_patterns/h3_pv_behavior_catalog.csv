@@ -1,0 +1,2 @@
+﻿subtype,homes,daily_load_kwh,daily_pv_kwh,pv_load_ratio,self_consumption_proxy,self_sufficiency_proxy,midday_export_kwh,evening_import_kwh,pv_peak_hour,export_peak_hour
+PV自发自用—中午余电外送型,300,15.319735137661585,5.979804118978713,0.4326518719155955,0.5721132432663764,0.21285312288809494,2.354497214386777,5.380819447102708,12,12

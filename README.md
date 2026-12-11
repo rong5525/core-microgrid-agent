@@ -8,10 +8,10 @@ A local-first bilingual web agent for measured-public-data load-pattern analysis
 - A 24-18-6-18-24 neural autoencoder, QC-aware clustering, four proposal archetypes, weekday/weekend, peak-hour, load-factor, night-load, temperature and anomaly evidence.
 - A 15-minute community model with four learned household archetypes, PV, battery SOC/efficiency, fuel cell/hydrogen, diesel/fuel, grid limits, tariff, outage, curtailment, unserved energy and CO2 accounting.
 - 8,000 synthetic physics cases and a 12-output MLP surrogate with a fixed 6,400/1,600 train/test split.
-- 23 numbered proposal figures and a fully captioned bilingual DOCX/Markdown evidence pack.
+- Publication-quality behavior, framework, interface and preliminary-result figures plus English/Chinese three-page Word/PDF proposals and a separate linked reference file.
 - CSV/XLSX upload, pattern analysis, versioned local retraining, sessions/history/delete, and status page.
 - PBKDF2-HMAC-SHA256 passwords (600,000 iterations), HttpOnly + SameSite=Strict cookies, and no public setup endpoint.
-- Reproducible Simulink model builder/batch runner plus the actually executed equivalent Python implementation.
+- A reproducible R2026a Simulink companion model driven by learned public-data patterns, plus the separately executed Python physics corpus used for current surrogate training.
 
 All bundled workbooks and cases are labeled **SYNTHETIC DEMO — NOT MEASURED CUSTOMER DATA**.
 
@@ -37,19 +37,23 @@ By default the app checks EGLE's OpenAI-compatible llama.cpp endpoint at `127.0.
 
 ## Simulink
 
-For the community v2 model, run from MATLAB:
+For the learned-pattern community model, run from MATLAB:
 
 ```matlab
-build_community_microgrid_v2
+build_and_run_learned_patterns
 ```
 
-This creates `matlab/CORE_Community_Microgrid_v2.slx`, runs a reproducible case, and exports an actual model screenshot when a valid MATLAB/Simulink license is available. During this delivery MATLAB startup failed with license errors 5202/5201, so no `.slx` execution or Simulink screenshot is claimed. The 8,000-case Python corpus is the actually executed source for the v2 training evidence.
+This creates and executes `matlab/CORE_LearnedPattern_Microgrid.slx`. The delivered MATLAB R2026a/Simulink 26.1 run compared six behavior patterns and a six-house coordinated policy. The policy preserved daily EV energy while reducing peak grid import from 5.47 to 4.74 kW (13.3%) and cost from $19.49 to $18.35 (5.9%). Inputs use measured public profile shapes; tariff and policy are explicitly synthetic demonstration assumptions.
+
+The neural-surrogate metrics are separate: they come from 8,000 deterministic Python-physics scenarios, not from the Simulink trajectories. The proposal makes this distinction everywhere; Simulink-labeled retraining is planned work.
 
 ## Proposal outputs
 
-- `reports/CORE_Proposal_Evidence_Pack_Bilingual.docx`
-- `reports/CORE_Proposal_Evidence_Pack_Bilingual.md`
-- `reports/figures/Fig01_...png` through `Fig23_...png`
+- `deliverables/Genesis_CORE_Final/documents/CORE_Genesis_PreProposal_EN.docx/.pdf`
+- `deliverables/Genesis_CORE_Final/documents/CORE_Genesis_PreProposal_ZH.docx/.pdf`
+- `deliverables/Genesis_CORE_Final/documents/CORE_References_and_Public_Data_Evidence.docx/.pdf/.md`
+- `deliverables/Genesis_CORE_Final/figures/` and `deliverables/Genesis_CORE_Final/evidence/`
+- `reports/figures/Fig41_four_panel_energy_patterns_en.png/.pdf/.svg`
 - `research/public_data/processed/load_archetypes_bilingual.csv`
 - `artifacts/community_v2/community_surrogate.metrics.json`
 

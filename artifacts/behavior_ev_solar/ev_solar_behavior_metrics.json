@@ -1,0 +1,151 @@
+{
+  "created_at": "2026-12-11T03:26:22.595837+00:00",
+  "seed": 20261210,
+  "sources": {
+    "Electric_Nation_GreenFlux15Minute": {
+      "landing_page": "https://commercial.nationalgrid.co.uk/electric-nation-data",
+      "direct_download": "https://commercial.nationalgrid.co.uk/downloads-view/83599",
+      "zip_sha256": "b710e551df1e50842477987cab19a9529dfde0d82bbde68dfa406d97124b457f",
+      "raw_sha256": "06483d610a4b239d8a1f74d037d8748c5eef18aa8be09112f50531b27a128749",
+      "measured": true,
+      "resolution": "15 min",
+      "license_note": "Publicly downloadable; source page does not state an explicit license; raw data not redistributed"
+    },
+    "Ausgrid_Solar_Home_2012_2013": {
+      "landing_page": "https://www.ausgrid.com.au/Industry/Our-Research/Data-to-share/Solar-home-electricity-data",
+      "raw_sha256": "e4be46b3c9991c65735a9545319a2f1c33be8e639c75a17a88e0323a8e5098be",
+      "measured": true,
+      "resolution": "30 min",
+      "homes": 300,
+      "channels": [
+        "GC gross consumption",
+        "GG gross PV generation"
+      ]
+    }
+  },
+  "ev_processing": {
+    "raw_rows": 8359844,
+    "positive_power_rows": 571763,
+    "raw_chargers": 301,
+    "qc_chargers": 282,
+    "sessions": 51685,
+    "start": "2017-01-13 11:00:00",
+    "end": "2018-12-16 23:45:00",
+    "voltage_assumption_v": 230,
+    "interval_hours": 0.25,
+    "qc": "0<=Avg_Amps_Drawn<=40A; charger coverage>=60 days; >=5 active days; >=10 kWh total; sessions 0.05-150 kWh and <72h"
+  },
+  "ev_model": {
+    "autoencoder": {
+      "training_rows": 225,
+      "test_rows": 57,
+      "test_mae": 0.011902616936597816,
+      "test_r2": 0.7030681384882217,
+      "iterations": 413,
+      "architecture": "24-18-6-18-24",
+      "silhouette_k3": 0.24353262728871442,
+      "qc_chargers": 282
+    },
+    "archetypes": [
+      {
+        "cluster_raw": 0,
+        "chargers": 119,
+        "peak_hour": 19,
+        "overnight_share": 0.08026758194604815,
+        "evening_share": 0.6265069661956543,
+        "mean_active_day_kwh": 8.741554268067228,
+        "active_days_per_week": 3.2021253439889037,
+        "median_session_kwh": 6.2376003,
+        "median_session_start_hour": 17.25,
+        "median_session_duration_h": 2.499722222222222,
+        "ev_archetype": 1,
+        "label_zh": "晚间即插即充型"
+      },
+      {
+        "cluster_raw": 1,
+        "chargers": 53,
+        "peak_hour": 2,
+        "overnight_share": 0.776904841088551,
+        "evening_share": 0.11182582902340364,
+        "mean_active_day_kwh": 15.757028732075472,
+        "active_days_per_week": 3.1680665539704442,
+        "median_session_kwh": 13.8575,
+        "median_session_start_hour": 4.25,
+        "median_session_duration_h": 4.124722222222222,
+        "ev_archetype": 2,
+        "label_zh": "夜间／延迟充电型"
+      },
+      {
+        "cluster_raw": 2,
+        "chargers": 110,
+        "peak_hour": 22,
+        "overnight_share": 0.30910064099306306,
+        "evening_share": 0.48079177707968557,
+        "mean_active_day_kwh": 13.832441057272726,
+        "active_days_per_week": 3.128105065909979,
+        "median_session_kwh": 12.30054425,
+        "median_session_start_hour": 17.75,
+        "median_session_duration_h": 3.749722222222222,
+        "ev_archetype": 3,
+        "label_zh": "晚间至深夜分散型"
+      }
+    ]
+  },
+  "solar_model": {
+    "autoencoder": {
+      "training_rows": 240,
+      "test_rows": 60,
+      "test_mae": 0.1199457868553294,
+      "test_r2": 0.386530780947069,
+      "iterations": 491,
+      "architecture": "48-28-8-28-48",
+      "silhouette_k3": 0.20691120021700704,
+      "homes": 300
+    },
+    "archetypes": [
+      {
+        "cluster_raw": 2,
+        "homes": 114,
+        "daily_load_kwh": 16.560924705599618,
+        "daily_pv_kwh": 5.733338428262438,
+        "pv_load_ratio": 0.37342978697205187,
+        "self_consumption_proxy": 0.5843902503239486,
+        "self_sufficiency_proxy": 0.18736239926220122,
+        "midday_export_kwh": 2.298658567652007,
+        "evening_import_kwh": 5.609212593126651,
+        "net_peak_hour": 18,
+        "solar_archetype": 1,
+        "label_zh": "高负荷日间消纳型"
+      },
+      {
+        "cluster_raw": 1,
+        "homes": 5,
+        "daily_load_kwh": 13.994644383561644,
+        "daily_pv_kwh": 4.405449315068493,
+        "pv_load_ratio": 0.3652187526503322,
+        "self_consumption_proxy": 0.42476244499494237,
+        "self_sufficiency_proxy": 0.13512259648520902,
+        "midday_export_kwh": 1.9572986301369864,
+        "evening_import_kwh": 3.1300947945205477,
+        "net_peak_hour": 2,
+        "solar_archetype": 2,
+        "label_zh": "夜间高负荷／低自给型"
+      },
+      {
+        "cluster_raw": 0,
+        "homes": 181,
+        "daily_load_kwh": 14.574596148852553,
+        "daily_pv_kwh": 6.178527117659411,
+        "pv_load_ratio": 0.4718147629647132,
+        "self_consumption_proxy": 0.5684512277238014,
+        "self_sufficiency_proxy": 0.2310553059011685,
+        "midday_export_kwh": 2.400638643386848,
+        "evening_import_kwh": 5.299144334484924,
+        "net_peak_hour": 18,
+        "solar_archetype": 3,
+        "label_zh": "高光伏渗透外送型"
+      }
+    ]
+  },
+  "result_source": "Measured public data; neural-network representation learning and clustering"
+}

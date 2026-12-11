@@ -28,6 +28,10 @@ def main() -> None:
         "credential_named_files": suspicious_names,
         "clean": not forbidden and not suspicious_names,
     }
+    if len(sys.argv) > 2:
+        output = Path(sys.argv[2])
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(json.dumps(result, indent=2))
     raise SystemExit(0 if result["clean"] else 1)
 

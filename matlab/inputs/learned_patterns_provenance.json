@@ -1,0 +1,35 @@
+{
+  "created_by": "export_simulink_patterns.py",
+  "time_step_hours": 0.25,
+  "profile_points": 97,
+  "closed_endpoint": "row at 24:00 repeats 00:00 so plots and Simulink cover the full day",
+  "pattern_sources": {
+    "conventional": "measured public household load; pooled H1 mean; scaled to 12 kWh/day for simulation",
+    "ev": "measured public EV charger profiles; charger-only incremental demand",
+    "pv": "measured same-home load and PV generation profiles",
+    "battery": "measured same-home load, charge and discharge profiles",
+    "tariff": "SYNTHETIC DEMO; not inferred from public user data"
+  },
+  "cluster_screening": {
+    "H1_best_k": 2,
+    "H1_scores": {
+      "2": 0.3413008444210246
+    },
+    "H2_best_k": 2,
+    "H2_scores": {
+      "2": 0.5020630043268757,
+      "3": 0.24353262728871442,
+      "4": 0.26695011518218065,
+      "5": 0.24492426003243406
+    },
+    "H3_best_k": 2,
+    "H3_scores": {
+      "2": 0.2959703377933928
+    },
+    "H5_best_k": 2,
+    "H5_scores": {
+      "2": 0.6342846484974063
+    }
+  },
+  "simulation_composition_note": "For the six-house community scenario, EV charger-only profiles are added to the H1 conventional base. This is an explicit component-composition projection, not a claim of same-home joint measurement."
+}

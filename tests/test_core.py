@@ -12,6 +12,8 @@ from core_microgrid.db import Database, verify_password, password_hash
 from core_microgrid.patterns import analyze_patterns
 from core_microgrid.simulation import Scenario, simulate_day
 from core_microgrid.community import CommunityScenario, load_archetypes, simulate_community
+from core_microgrid.agent import ModelRegistry, MicrogridAgent
+from core_microgrid.llm import LocalLLM
 
 
 class PhysicsTests(unittest.TestCase):
@@ -69,6 +71,19 @@ class SecurityTests(unittest.TestCase):
             self.assertFalse(db.needs_setup())
             with self.assertRaises(RuntimeError):
                 db.bootstrap_admin("otheradmin", "AnotherStrong!Pass2026")
+
+
+class AgentEvidenceTests(unittest.TestCase):
+    def test_actual_simulink_policy_evidence_is_routed_and_labeled(self):
+        root = Path(__file__).resolve().parents[1]
+        registry = ModelRegistry(root)
+        self.assertIsNotNone(registry.simulink_policy_evidence)
+        agent = MicrogridAgent(registry, LocalLLM({"llm_host": "127.0.0.1", "llm_port": 1, "llm_model_name": "unused"}))
+        answer, tool = agent.respond("请总结 Simulink 协调策略的峰值和成本初步结果", [])
+        self.assertEqual(tool["tool"], "simulink_policy_evidence")
+        self.assertEqual(tool["result_source"], "ACTUAL_SIMULINK_EXECUTION_R2026A")
+        self.assertIn("不是神经网络近似", answer)
+        self.assertIn("13.3%", answer)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,391 @@
+{
+  "version": "2026-12-10",
+  "method": "Neural autoencoder embeddings plus K-means and deterministic energy indicators",
+  "classes": [
+    {
+      "id": "H1",
+      "system": "ordinary residential",
+      "evidence": "measured",
+      "subtypes": [
+        {
+          "archetype": 1,
+          "label_en": "overnight-heavy / charging-like",
+          "label_zh": "夜间高负荷／充电型",
+          "households": 17,
+          "share_percent": 2.091020910209102,
+          "median_daily_kwh": 18.292830136986304,
+          "typical_peak_hour": 0,
+          "mean_load_factor": 0.483734535397645,
+          "mean_weekend_weekday_ratio": 1.05103750097878,
+          "mean_night_share": 0.4165391783437013
+        },
+        {
+          "archetype": 2,
+          "label_en": "sharp evening peak",
+          "label_zh": "尖锐晚峰型",
+          "households": 230,
+          "share_percent": 28.290282902829027,
+          "median_daily_kwh": 10.204552054657531,
+          "typical_peak_hour": 19,
+          "mean_load_factor": 0.4929243658922004,
+          "mean_weekend_weekday_ratio": 1.082497012804159,
+          "mean_night_share": 0.1902779510057594
+        },
+        {
+          "archetype": 3,
+          "label_en": "high-load-factor steady",
+          "label_zh": "高负荷率平稳型",
+          "households": 145,
+          "share_percent": 17.83517835178352,
+          "median_daily_kwh": 11.227726026849313,
+          "typical_peak_hour": 19,
+          "mean_load_factor": 0.6531126126529742,
+          "mean_weekend_weekday_ratio": 1.0493697163540003,
+          "mean_night_share": 0.2994115619989996
+        },
+        {
+          "archetype": 4,
+          "label_en": "balanced evening shoulder",
+          "label_zh": "平衡晚峰型",
+          "households": 382,
+          "share_percent": 46.98646986469865,
+          "median_daily_kwh": 10.588515068356164,
+          "typical_peak_hour": 20,
+          "mean_load_factor": 0.5730920811843102,
+          "mean_weekend_weekday_ratio": 1.0807082840019564,
+          "mean_night_share": 0.2409062063216333
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "system": "ordinary + EV",
+      "evidence": "measured components + limited joint validation",
+      "subtypes": [
+        {
+          "cluster_raw": 0,
+          "chargers": 119,
+          "peak_hour": 19,
+          "overnight_share": 0.0802675819460481,
+          "evening_share": 0.6265069661956543,
+          "mean_active_day_kwh": 8.741554268067228,
+          "active_days_per_week": 3.202125343988904,
+          "median_session_kwh": 6.2376003,
+          "median_session_start_hour": 17.25,
+          "median_session_duration_h": 2.499722222222222,
+          "ev_archetype": 1,
+          "label_zh": "晚间即插即充型"
+        },
+        {
+          "cluster_raw": 1,
+          "chargers": 53,
+          "peak_hour": 2,
+          "overnight_share": 0.776904841088551,
+          "evening_share": 0.1118258290234036,
+          "mean_active_day_kwh": 15.757028732075472,
+          "active_days_per_week": 3.168066553970444,
+          "median_session_kwh": 13.8575,
+          "median_session_start_hour": 4.25,
+          "median_session_duration_h": 4.124722222222222,
+          "ev_archetype": 2,
+          "label_zh": "夜间／延迟充电型"
+        },
+        {
+          "cluster_raw": 2,
+          "chargers": 110,
+          "peak_hour": 22,
+          "overnight_share": 0.309100640993063,
+          "evening_share": 0.4807917770796855,
+          "mean_active_day_kwh": 13.832441057272726,
+          "active_days_per_week": 3.128105065909979,
+          "median_session_kwh": 12.30054425,
+          "median_session_start_hour": 17.75,
+          "median_session_duration_h": 3.749722222222222,
+          "ev_archetype": 3,
+          "label_zh": "晚间至深夜分散型"
+        }
+      ]
+    },
+    {
+      "id": "H3",
+      "system": "ordinary + PV",
+      "evidence": "joint measured",
+      "subtypes": [
+        {
+          "cluster_raw": 2,
+          "homes": 114,
+          "daily_load_kwh": 16.560924705599618,
+          "daily_pv_kwh": 5.733338428262438,
+          "pv_load_ratio": 0.3734297869720518,
+          "self_consumption_proxy": 0.5843902503239486,
+          "self_sufficiency_proxy": 0.1873623992622012,
+          "midday_export_kwh": 2.298658567652007,
+          "evening_import_kwh": 5.609212593126651,
+          "net_peak_hour": 18,
+          "solar_archetype": 1,
+          "label_zh": "高负荷日间消纳型"
+        },
+        {
+          "cluster_raw": 1,
+          "homes": 5,
+          "daily_load_kwh": 13.994644383561644,
+          "daily_pv_kwh": 4.405449315068493,
+          "pv_load_ratio": 0.3652187526503322,
+          "self_consumption_proxy": 0.4247624449949423,
+          "self_sufficiency_proxy": 0.135122596485209,
+          "midday_export_kwh": 1.9572986301369864,
+          "evening_import_kwh": 3.130094794520548,
+          "net_peak_hour": 2,
+          "solar_archetype": 2,
+          "label_zh": "夜间高负荷／低自给型"
+        },
+        {
+          "cluster_raw": 0,
+          "homes": 181,
+          "daily_load_kwh": 14.574596148852551,
+          "daily_pv_kwh": 6.178527117659411,
+          "pv_load_ratio": 0.4718147629647132,
+          "self_consumption_proxy": 0.5684512277238014,
+          "self_sufficiency_proxy": 0.2310553059011685,
+          "midday_export_kwh": 2.400638643386848,
+          "evening_import_kwh": 5.299144334484924,
+          "net_peak_hour": 18,
+          "solar_archetype": 3,
+          "label_zh": "高光伏渗透外送型"
+        }
+      ]
+    },
+    {
+      "id": "H4",
+      "system": "ordinary + EV + PV",
+      "evidence": "data-conditioned counterfactual",
+      "subtypes": [
+        {
+          "label_zh": "EV集中充电＋PV净负荷型",
+          "family_days": 235,
+          "base_plus_ev_kwh": 53.9023133453524,
+          "pv_kwh": 2.8612220088003575,
+          "counterfactual_grid_import_kwh": 51.04109133655204
+        },
+        {
+          "label_zh": "高光伏午间消纳型",
+          "family_days": 169,
+          "base_plus_ev_kwh": 20.658183194294935,
+          "pv_kwh": 7.905223281031567,
+          "counterfactual_grid_import_kwh": 12.848823208054815
+        },
+        {
+          "label_zh": "低光伏／高基础需求型",
+          "family_days": 230,
+          "base_plus_ev_kwh": 25.138964440236073,
+          "pv_kwh": 2.0603935205648356,
+          "counterfactual_grid_import_kwh": 23.078570919671236
+        }
+      ]
+    },
+    {
+      "id": "H5",
+      "system": "ordinary + battery",
+      "evidence": "joint measured",
+      "subtypes": [
+        {
+          "cluster_raw": 1,
+          "days": 112,
+          "houses": 10,
+          "load_kwh": 15.39801216931217,
+          "pv_kwh": 0.0,
+          "charge_kwh": 1.218382053571428,
+          "discharge_kwh": 0.21724901785714285,
+          "grid_import_kwh": 16.41602475859788,
+          "export_kwh": 0.0,
+          "soc_mean": 9.714967757936508,
+          "soc_swing": 7.818452380952381,
+          "night_charge_share": 0.3123355737114465,
+          "evening_discharge_share": 0.319837560442775,
+          "pv_charge_overlap": 0.0,
+          "archetype": 1,
+          "label_zh": "低活动／备用保留型"
+        },
+        {
+          "cluster_raw": 0,
+          "days": 3150,
+          "houses": 10,
+          "load_kwh": 13.850175269607844,
+          "pv_kwh": 0.0,
+          "charge_kwh": 7.731063587528344,
+          "discharge_kwh": 5.746048338095237,
+          "grid_import_kwh": 15.984677434913966,
+          "export_kwh": 0.0,
+          "soc_mean": 42.20180771807549,
+          "soc_swing": 71.89221221049256,
+          "night_charge_share": 0.7289555368470154,
+          "evening_discharge_share": 0.2653615048216176,
+          "pv_charge_overlap": 0.0,
+          "archetype": 2,
+          "label_zh": "夜间充电—日间放电型"
+        },
+        {
+          "cluster_raw": 2,
+          "days": 378,
+          "houses": 10,
+          "load_kwh": 15.302891660773362,
+          "pv_kwh": 0.0,
+          "charge_kwh": 1.6668631727135292,
+          "discharge_kwh": 0.8050899735449735,
+          "grid_import_kwh": 16.19649053454509,
+          "export_kwh": 0.0,
+          "soc_mean": 10.63797503569329,
+          "soc_swing": 10.501313954399196,
+          "night_charge_share": 0.24318702455020919,
+          "evening_discharge_share": 0.1583589062932208,
+          "pv_charge_overlap": 0.0,
+          "archetype": 3,
+          "label_zh": "全天负荷跟随／削峰型"
+        }
+      ]
+    },
+    {
+      "id": "H6",
+      "system": "ordinary + PV + battery",
+      "evidence": "joint measured",
+      "subtypes": [
+        {
+          "cluster_raw": 1,
+          "days": 802,
+          "houses": 10,
+          "load_kwh": 17.296097643391523,
+          "pv_kwh": 2.6439737655860345,
+          "charge_kwh": 1.5415416334164584,
+          "discharge_kwh": 0.9716521508728179,
+          "grid_import_kwh": 15.433402911471322,
+          "export_kwh": 0.20861491895261838,
+          "soc_mean": 18.81171093608503,
+          "soc_swing": 9.501724854530341,
+          "night_charge_share": 0.19966627099742035,
+          "evening_discharge_share": 0.12333812770130796,
+          "pv_charge_overlap": 0.616524565368325,
+          "archetype": 1,
+          "label_zh": "低光伏／电网支撑型"
+        },
+        {
+          "cluster_raw": 2,
+          "days": 994,
+          "houses": 10,
+          "load_kwh": 18.965171770623744,
+          "pv_kwh": 3.403988596579477,
+          "charge_kwh": 7.64522661971831,
+          "discharge_kwh": 5.658255367203219,
+          "grid_import_kwh": 18.439201876257545,
+          "export_kwh": 0.7783792806841046,
+          "soc_mean": 44.92158019377421,
+          "soc_swing": 67.35235580147553,
+          "night_charge_share": 0.7093034910767411,
+          "evening_discharge_share": 0.38070360440735657,
+          "pv_charge_overlap": 0.15989312389380067,
+          "archetype": 2,
+          "label_zh": "电池满后外送型"
+        },
+        {
+          "cluster_raw": 0,
+          "days": 1864,
+          "houses": 10,
+          "load_kwh": 8.684586748927039,
+          "pv_kwh": 7.265494533261802,
+          "charge_kwh": 4.334943825107296,
+          "discharge_kwh": 2.8544791630901285,
+          "grid_import_kwh": 4.339741520922747,
+          "export_kwh": 1.4299496700643777,
+          "soc_mean": 56.57900647759357,
+          "soc_swing": 36.50587978463759,
+          "night_charge_share": 0.18670327356389171,
+          "evening_discharge_share": 0.5021317281345764,
+          "pv_charge_overlap": 0.7867991689086677,
+          "archetype": 3,
+          "label_zh": "光伏充电—晚间自用型"
+        }
+      ]
+    },
+    {
+      "id": "H7",
+      "system": "ordinary + EV + PV + battery + heat pump",
+      "evidence": "joint measured; four households only",
+      "subtypes": [
+        {
+          "cluster_raw": 2,
+          "days": 235,
+          "houses": 4,
+          "base_ev_kwh": 53.9023133453524,
+          "pv_kwh": 2.8612220088003575,
+          "charge_kwh": 3.7998696455490064,
+          "discharge_kwh": 2.9667207372247297,
+          "grid_import_kwh": 61.54704893617021,
+          "export_kwh": 0.9208425531914893,
+          "heatpump_kwh": 9.2574,
+          "ev_kwh": 21.087012765957446,
+          "h4_counterfactual_grid_kwh": 51.04109133655204,
+          "archetype": 1,
+          "label_zh": "EV集中充电协同型"
+        },
+        {
+          "cluster_raw": 1,
+          "days": 169,
+          "houses": 4,
+          "base_ev_kwh": 20.658183194294935,
+          "pv_kwh": 7.905223281031567,
+          "charge_kwh": 4.100150577940288,
+          "discharge_kwh": 3.0079029606902603,
+          "grid_import_kwh": 16.729602071005917,
+          "export_kwh": 0.962853550295858,
+          "heatpump_kwh": 2.409940828402367,
+          "ev_kwh": 14.126550295857989,
+          "h4_counterfactual_grid_kwh": 12.848823208054815,
+          "archetype": 2,
+          "label_zh": "光伏—电池自消协同型"
+        },
+        {
+          "cluster_raw": 0,
+          "days": 230,
+          "houses": 4,
+          "base_ev_kwh": 25.138964440236073,
+          "pv_kwh": 2.0603935205648356,
+          "charge_kwh": 1.0796442602397551,
+          "discharge_kwh": 0.5843019164797778,
+          "grid_import_kwh": 29.950629347826084,
+          "export_kwh": 0.3212347826086956,
+          "heatpump_kwh": 6.862895652173912,
+          "ev_kwh": 9.200139130434783,
+          "h4_counterfactual_grid_kwh": 23.078570919671236,
+          "archetype": 3,
+          "label_zh": "低光伏／热泵电网支撑型"
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "StoreNet": {
+      "doi": "10.1038/s41597-024-03454-2",
+      "figshare": "10.6084/m9.figshare.c.6829134",
+      "license": "CC0 per file metadata",
+      "measured": true,
+      "meta": {
+        "houses": 20,
+        "h5_houses": 10,
+        "h6_houses": 10,
+        "start": "2020-01-01",
+        "end": "2021-01-01",
+        "resolution": "1 minute raw, aggregated to hourly"
+      }
+    },
+    "Dingle": {
+      "doi": "10.1038/s41597-026-07186-3",
+      "figshare": "10.6084/m9.figshare.30294478",
+      "measured": true,
+      "license_note": "Figshare API currently returns null license; paper access terms apply"
+    }
+  },
+  "limitations": [
+    "H4 is a counterfactual derived from H7, not a directly metered class.",
+    "H5/H6 contain 10 households each and H7 contains four households.",
+    "H6/H7 clusters are exploratory operating regimes because separation is weak."
+  ]
+}

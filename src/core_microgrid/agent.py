@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import csv
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,9 @@ class ModelRegistry:
         self.community_bundle: dict[str, Any] | None = None
         self.archetypes = None
         self.archetype_summary: list[dict[str, Any]] = []
+        self.h1_h7_atlas: dict[str, Any] | None = None
+        self.clear_pattern_screening: dict[str, Any] | None = None
+        self.simulink_policy_evidence: dict[str, Any] | None = None
         self.profile: dict[str, Any] | None = None
         self.reload()
 
@@ -38,6 +42,42 @@ class ModelRegistry:
         if summary_path.exists():
             import pandas as pd
             self.archetype_summary = pd.read_csv(summary_path).to_dict(orient="records")
+        atlas_path = self.root / "artifacts/h1_h7_behavior/h1_h7_agent_atlas.json"
+        self.h1_h7_atlas = json.loads(atlas_path.read_text(encoding="utf-8")) if atlas_path.exists() else None
+        clear_path = self.root / "artifacts/clear_h1_h7_patterns/clear_pattern_screening.json"
+        self.clear_pattern_screening = json.loads(clear_path.read_text(encoding="utf-8")) if clear_path.exists() else None
+        policy_path = self.root / "matlab/results_learned_patterns/community_policy_comparison.csv"
+        provenance_path = self.root / "matlab/results_learned_patterns/SIMULINK_EXECUTION_PROVENANCE.txt"
+        self.simulink_policy_evidence = None
+        if policy_path.exists():
+            with policy_path.open("r", encoding="utf-8-sig", newline="") as f:
+                rows = list(csv.DictReader(f))
+            indexed = {str(row.get("case") or row.get("policy") or "").strip().lower(): row for row in rows}
+            if "unmanaged" in indexed and "managed" in indexed:
+                def number(case: str, key: str) -> float:
+                    return float(indexed[case][key])
+                unmanaged = {
+                    "grid_import_kwh": number("unmanaged", "grid_import_kwh"),
+                    "peak_grid_import_kw": number("unmanaged", "peak_grid_import_kw"),
+                    "operating_cost_usd": number("unmanaged", "operating_cost_usd"),
+                }
+                managed = {
+                    "grid_import_kwh": number("managed", "grid_import_kwh"),
+                    "peak_grid_import_kw": number("managed", "peak_grid_import_kw"),
+                    "operating_cost_usd": number("managed", "operating_cost_usd"),
+                }
+                self.simulink_policy_evidence = {
+                    "source": "ACTUAL_SIMULINK_EXECUTION_R2026A",
+                    "model": "CORE_LearnedPattern_Microgrid.slx",
+                    "unmanaged": unmanaged,
+                    "managed": managed,
+                    "peak_reduction_percent": 100.0 * (1.0 - managed["peak_grid_import_kw"] / unmanaged["peak_grid_import_kw"]),
+                    "cost_reduction_percent": 100.0 * (1.0 - managed["operating_cost_usd"] / unmanaged["operating_cost_usd"]),
+                    "energy_change_percent": 100.0 * (managed["grid_import_kwh"] / unmanaged["grid_import_kwh"] - 1.0),
+                    "policy": "Preserve daily EV energy; shift flexible charging to overnight/PV hours; apply a balanced 6 kWh community-battery charge/discharge shift.",
+                    "limitations": "Measured public profile shapes; synthetic tariff and demonstration policy. This is actual Simulink execution, not neural-surrogate output.",
+                    "provenance_available": provenance_path.exists(),
+                }
         profile = self.root / "runtime/profile.json"
         if not profile.exists():
             profile = self.root / "artifacts/demo_pattern_profile.json"
@@ -47,6 +87,9 @@ class ModelRegistry:
         return {"surrogate": {"available": bool(self.bundle), "metadata": self.bundle["metadata"] if self.bundle else None},
                 "community_surrogate": {"available": bool(self.community_bundle), "metadata": self.community_bundle["metadata"] if self.community_bundle else None},
                 "public_pattern_atlas": {"available": bool(self.archetype_summary), "archetypes": len(self.archetype_summary), "households": int(sum(x.get("households", 0) for x in self.archetype_summary))},
+                "h1_h7_atlas": {"available": bool(self.h1_h7_atlas), "classes": len(self.h1_h7_atlas.get("classes", [])) if self.h1_h7_atlas else 0},
+                "clear_pattern_screening": {"available": bool(self.clear_pattern_screening)},
+                "simulink_policy_evidence": {"available": bool(self.simulink_policy_evidence), "source": self.simulink_policy_evidence.get("source") if self.simulink_policy_evidence else None},
                 "pattern_profile": {"available": bool(self.profile), "source": self.profile.get("source") if self.profile else None}}
 
 
@@ -117,6 +160,15 @@ class MicrogridAgent:
 
     def tool(self, prompt: str) -> dict[str, Any]:
         lower = prompt.lower()
+        if "simulink" in lower and any(k in lower for k in ("policy", "策略", "协调", "移峰", "peak", "峰值", "cost", "成本", "preliminary", "初步结果")):
+            return {"tool": "simulink_policy_evidence", "result_source": "ACTUAL_SIMULINK_EXECUTION_R2026A",
+                    "result": self.registry.simulink_policy_evidence or {"error": "Simulink policy evidence is not available in this installation."}}
+        if re.search(r"\bh[1-7]\b|h1.?h7|h1.?到.?h7", lower) and any(k in lower for k in ("清晰", "可分", "分开", "筛选")):
+            return {"tool": "clear_pattern_screening", "result_source": "CONSERVATIVE_SILHOUETTE_SCREENING",
+                    "screening": self.registry.clear_pattern_screening or {"error": "Clear-pattern screening is not available."}}
+        if re.search(r"\bh[1-7]\b|h1.?h7|h1.?到.?h7|电池用户|全配置", lower):
+            return {"tool": "h1_h7_atlas", "result_source": "MEASURED_DATA_PLUS_NEURAL_AUTOENCODER_WITH_EVIDENCE_GRADES",
+                    "atlas": self.registry.h1_h7_atlas or {"error": "H1-H7 atlas is not available."}}
         if any(k in lower for k in ("public pattern", "公开数据", "用户画像", "archetype", "原型")):
             return {"tool": "public_pattern_atlas", "result_source": "PUBLIC_MEASURED_DATA_PLUS_NEURAL_AUTOENCODER",
                     "archetypes": self.registry.archetype_summary,
@@ -156,6 +208,37 @@ class MicrogridAgent:
         if tool["tool"] == "public_pattern_atlas":
             parts = [f"A{int(a['archetype'])} {a['label_zh']}/{a['label_en']}：{int(a['households'])} 户，典型峰值 {int(a['typical_peak_hour'])}:00，负荷率 {a['mean_load_factor']:.3f}" for a in tool["archetypes"]]
             return "[公开实测数据＋神经自编码画像] " + "；".join(parts) + "。K=4 是 proposal 可解释性约束；未约束 silhouette 最优为 K=2。"
+        if tool["tool"] == "h1_h7_atlas":
+            atlas = tool["atlas"]
+            if atlas.get("error"):
+                return atlas["error"]
+            parts = []
+            for cls in atlas["classes"]:
+                labels = [str(x.get("label_zh", "未命名")) for x in cls.get("subtypes", [])]
+                parts.append(f"{cls['id']}（{cls['system']}，{cls['evidence']}）：" + "、".join(labels))
+            return "[H1–H7 数据驱动家庭能源画像] " + "；".join(parts) + "。H4为反事实，H6/H7为探索性日运行工况。"
+        if tool["tool"] == "clear_pattern_screening":
+            screening = tool["screening"]
+            if screening.get("error"):
+                return screening["error"]
+            return ("[最终H–P分类] 共4类家庭配置、6个运行模式："
+                    "H1普通住宅—H1-P1典型住宅负荷；"
+                    "H2 EV住宅—H2-P1凌晨延迟充电、H2-P2晚间充电；"
+                    "H3 PV住宅—H3-P1自发自用与午间外送；"
+                    "H4电池住宅—H4-P1夜充日放、H4-P2低循环。"
+                    "H表示Household class，P表示data-driven operating pattern。"
+                    "历史数据内部的H5仅作为来源ID保留，对外统一映射为H4。")
+        if tool["tool"] == "simulink_policy_evidence":
+            r = tool["result"]
+            if r.get("error"):
+                return r["error"]
+            u, m = r["unmanaged"], r["managed"]
+            return ("[实际 Simulink R2026a 运行，不是神经网络近似] "
+                    f"未协调：购电 {u['grid_import_kwh']:.2f} kWh、峰值 {u['peak_grid_import_kw']:.2f} kW、成本 ${u['operating_cost_usd']:.2f}；"
+                    f"协调后：购电 {m['grid_import_kwh']:.2f} kWh、峰值 {m['peak_grid_import_kw']:.2f} kW、成本 ${m['operating_cost_usd']:.2f}。"
+                    f"峰值降低 {r['peak_reduction_percent']:.1f}%，成本降低 {r['cost_reduction_percent']:.1f}%，日购电变化 {r['energy_change_percent']:+.3f}%。"
+                    "策略保持每日 EV 能量不变，把可调充电移至夜间/PV 时段，并执行社区电池 6 kWh 平衡移峰。"
+                    "公开实测曲线形状用于输入；电价和策略是合成演示假设，因此这是可复现的初步政策证据，不是最优控制结论。")
         r = tool["result"]
         if tool["tool"].startswith("community"):
             label = "社区代理神经网络近似" if tool["tool"] == "community_surrogate" else "社区物理仿真"

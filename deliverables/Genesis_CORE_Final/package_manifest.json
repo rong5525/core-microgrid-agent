@@ -1,0 +1,322 @@
+{
+  "built_utc": "2026-12-11T07:43:37.989347+00:00",
+  "project": "CORE: Local Scientific AI Agent for Auditable Community-Microgrid Digital Twins",
+  "page_limit": "three pages per proposal; references separate",
+  "files": [
+    {
+      "path": "15_round_reviewer_revision_log.md",
+      "bytes": 2767,
+      "sha256": "b9f613eeae6de1437dc7075fd6a2f243a0e348b5ef58672e44b617502e93d24b"
+    },
+    {
+      "path": "documents/CORE_Genesis_PreProposal_EN.docx",
+      "bytes": 1153155,
+      "sha256": "a4ec57ed43abaac608c3d19cd269eb112e9aae281a132c19700a3a110de53aaf"
+    },
+    {
+      "path": "documents/CORE_Genesis_PreProposal_EN.pdf",
+      "bytes": 703827,
+      "sha256": "ebf4684998ffd9d7f7ac18f51dc7db245202ea29507c045d7488e9bdfc39c757"
+    },
+    {
+      "path": "documents/CORE_Genesis_PreProposal_ZH.docx",
+      "bytes": 1153227,
+      "sha256": "5d02d1fb97baaad12e2f2a88b42bf808124fe6a27a2b429058cbf6716af9edaf"
+    },
+    {
+      "path": "documents/CORE_Genesis_PreProposal_ZH.pdf",
+      "bytes": 938588,
+      "sha256": "7531e72a32149cef82feabca9f68e64fb5976ae7c7872de57276eca2da326cf2"
+    },
+    {
+      "path": "documents/CORE_References_and_Public_Data_Evidence.docx",
+      "bytes": 40145,
+      "sha256": "7c348175cb8ac9c6d259e74e143c32a023357ea87eb486950c980bf55b567052"
+    },
+    {
+      "path": "documents/CORE_References_and_Public_Data_Evidence.md",
+      "bytes": 2431,
+      "sha256": "8aacde2152390536996be05a3909a91618b2f0651452f160e480aecc77dfa00b"
+    },
+    {
+      "path": "documents/CORE_References_and_Public_Data_Evidence.pdf",
+      "bytes": 231124,
+      "sha256": "90b8b9216e59e835b7738615ecaecebf652d84f1688394942cfb5dd972d78ce8"
+    },
+    {
+      "path": "evidence/community_policy_comparison.csv",
+      "bytes": 205,
+      "sha256": "69635d1dff3e60f8d59d9f55c034f02fa967b06aad9eb9c105b3fc5a9670e72a"
+    },
+    {
+      "path": "evidence/community_policy_timeseries.csv",
+      "bytes": 15277,
+      "sha256": "2e98c4bc30155a3c61346eb39feabe6a81fff9b1e6c58e50106833b71a11ea35"
+    },
+    {
+      "path": "evidence/community_surrogate.metrics.json",
+      "bytes": 3501,
+      "sha256": "ad37ab2964b7744ee77aaef83751b1ee583cfb37a791cf4c426bd314d6f85a40"
+    },
+    {
+      "path": "evidence/Figure2_Local_Agent_Demo_Evidence.json",
+      "bytes": 18149,
+      "sha256": "76b269f278a4dc392dea6b71fd63a0dd73439892d4ff0a1e2d889cddf351cd96"
+    },
+    {
+      "path": "evidence/Figure3_evidence.json",
+      "bytes": 1596,
+      "sha256": "6a125475d226e7cb318b9f79c6284d763335a9c96cb2ecda44cc1c6aa1cef56a"
+    },
+    {
+      "path": "evidence/final_validation.json",
+      "bytes": 7714,
+      "sha256": "153693f2e96a933370d4b346820df91ffc13eff82a3d8f5e44ad202f5cfb6e23"
+    },
+    {
+      "path": "evidence/final_validation.log",
+      "bytes": 6270,
+      "sha256": "b0cf487dd708bc05f6fe6556d4131e680a4a234417663881302e1454e80e96d6"
+    },
+    {
+      "path": "evidence/http_e2e_summary.json",
+      "bytes": 3412,
+      "sha256": "d3f01f61051f049bdf1ed8d33bfd6ef2566ce77c8293fbb541357b6a1dbf6b8c"
+    },
+    {
+      "path": "evidence/local_qwen_verification.json",
+      "bytes": 877,
+      "sha256": "ee4e39b41ab08440a9ee3f639e6c20b0bd99b3369211e0b5e406c764d493d777"
+    },
+    {
+      "path": "evidence/release_cleanliness_audit.json",
+      "bytes": 180,
+      "sha256": "cd823a6f6f15d359d39604f66b85ab8722bd28abce532ccc80f5658f01181026"
+    },
+    {
+      "path": "evidence/SIMULINK_EXECUTION_PROVENANCE.txt",
+      "bytes": 509,
+      "sha256": "30901f21c7ba352897cd01721773760b9ecca6ac86c2ba01c9222d762953fefb"
+    },
+    {
+      "path": "evidence/six_pattern_simulink_results.csv",
+      "bytes": 831,
+      "sha256": "b2811256e1c2814345dbee179471beb80599c1e183584a2d8ea3ba198aa1e12a"
+    },
+    {
+      "path": "figures/Figure0_User_Energy_Patterns.pdf",
+      "bytes": 27483,
+      "sha256": "709d6bc0f7e6ecf580107d03bda30c1be1c18df1a55b6512d86c2803d20d4066"
+    },
+    {
+      "path": "figures/Figure0_User_Energy_Patterns.png",
+      "bytes": 362352,
+      "sha256": "763cb5ae8136ae7498a2e353351179cddbf44646e2f5ba5c63c9a7ab02254c21"
+    },
+    {
+      "path": "figures/Figure0_User_Energy_Patterns.svg",
+      "bytes": 87351,
+      "sha256": "cc878d2eb53135be922ca16ca49cdc149e8e4ce414d1cbb225e869460f44564c"
+    },
+    {
+      "path": "figures/Figure1_CORE_High_Level_Framework.pdf",
+      "bytes": 28329,
+      "sha256": "144ca82fef1eef76895f005daeefdbc73b1c71772046d4d9e0bcfeabc33f1cc9"
+    },
+    {
+      "path": "figures/Figure1_CORE_High_Level_Framework.png",
+      "bytes": 418240,
+      "sha256": "11598dfe69c02d53948109fe3fb4ba3d73a3fad0f22b24e25373f3cbd0056722"
+    },
+    {
+      "path": "figures/Figure1_CORE_High_Level_Framework.svg",
+      "bytes": 108551,
+      "sha256": "6e9a77780d7c2a4bdf9754a9845d0f679251ccbb51d4d253e5fd96e908d4b358"
+    },
+    {
+      "path": "figures/Figure2_Local_Agent_Demo.html",
+      "bytes": 5980,
+      "sha256": "951a1303fa244c733cdd560012071055e49483f15cbb2aad061b7c270f046b33"
+    },
+    {
+      "path": "figures/Figure2_Local_Agent_Demo.png",
+      "bytes": 265672,
+      "sha256": "fbe6641284fe5c2ce7c6c34c3c454e16c9736cc9d2e7a3508d8b3301fb31ecfd"
+    },
+    {
+      "path": "figures/Figure2_Local_Agent_Demo_Evidence.json",
+      "bytes": 18149,
+      "sha256": "76b269f278a4dc392dea6b71fd63a0dd73439892d4ff0a1e2d889cddf351cd96"
+    },
+    {
+      "path": "figures/Figure3_evidence.json",
+      "bytes": 1596,
+      "sha256": "6a125475d226e7cb318b9f79c6284d763335a9c96cb2ecda44cc1c6aa1cef56a"
+    },
+    {
+      "path": "figures/Figure3A_Patterns_Simulink_Policy_Surrogate.pdf",
+      "bytes": 78837,
+      "sha256": "4a584fcf20cab1b0cbd0a8f6c29e245ab4b8db5d5d91f2c3b08978cd2db35892"
+    },
+    {
+      "path": "figures/Figure3A_Patterns_Simulink_Policy_Surrogate.png",
+      "bytes": 506121,
+      "sha256": "8078befb06dda50c8f70d1e35ebda4515bf53d2c32ad804e3c07bf5fbd09c95e"
+    },
+    {
+      "path": "figures/Figure3B_Simulink_Model_and_Results.pdf",
+      "bytes": 41009,
+      "sha256": "3db1720f444c4f8b0a911b10819d0d6af5c40cc1e6656fd02927fabd5579f976"
+    },
+    {
+      "path": "figures/Figure3B_Simulink_Model_and_Results.png",
+      "bytes": 363864,
+      "sha256": "f243b2f4f0daa14b4b929f6164645bb9b38c469e3f128de7df55568982716077"
+    },
+    {
+      "path": "models_simulink/build_and_run_learned_patterns.m",
+      "bytes": 10170,
+      "sha256": "220b412b9e6b1a3d3daa2c14056a768526dac9a8df901cc307777cdc63087708"
+    },
+    {
+      "path": "models_simulink/CORE_LearnedPattern_Microgrid.slx",
+      "bytes": 62127,
+      "sha256": "31022b8e512b6f73d72ee22decaffe7a418376795e7810858d79d6c48fd80a74"
+    },
+    {
+      "path": "models_simulink/learned_patterns_15min.csv",
+      "bytes": 18348,
+      "sha256": "a4056187cee70667735c1286c5a3cb5ce1e38ce734d454f6bd7c43e5c0bfe24e"
+    },
+    {
+      "path": "models_simulink/learned_patterns_provenance.json",
+      "bytes": 1312,
+      "sha256": "4a8f791187477b74d807838dcf943e18b2056be968ef139d0db0bb3de9e91add"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1520,
+      "sha256": "82423edefba6bda27a7dc66be1f9e5e94778260a8dadaabbfb9cc66dd2c05ed0"
+    },
+    {
+      "path": "rendered/EN/final-1.png",
+      "bytes": 245293,
+      "sha256": "61c509ca1f4ea9fe80b0d9d3421716f8ecbaff7680693ab9bc031e76e6405ae6"
+    },
+    {
+      "path": "rendered/EN/final-2.png",
+      "bytes": 243138,
+      "sha256": "514be53d07b106d0cc36ab04971c4ad2b3ca8233289149c46c32867ec25aaff4"
+    },
+    {
+      "path": "rendered/EN/final-3.png",
+      "bytes": 254620,
+      "sha256": "b012187b951dfe5fabb940c7dcb05ee25cb6e41fbf64073400859102ca71682a"
+    },
+    {
+      "path": "rendered/EN/page-1.png",
+      "bytes": 278753,
+      "sha256": "c2e86a9dbfbf5de7d61fe103bdf788b1e46b96ef256d9d3c1b8ed750df1802c5"
+    },
+    {
+      "path": "rendered/EN/page-2.png",
+      "bytes": 282448,
+      "sha256": "1f72e805bcc68c44b213ca8c34e9a26865a8a77e78770d6f88c15e9b8676a6e4"
+    },
+    {
+      "path": "rendered/EN/page-3.png",
+      "bytes": 309915,
+      "sha256": "6075e76887b9c27186dbc85d933000c49e589b23198361810920d64255fdde3c"
+    },
+    {
+      "path": "rendered/EN_contact.png",
+      "bytes": 473986,
+      "sha256": "a842ca7aaae7162678ac0068715a5406ff1258dd2ad2247b142d5227f1af705e"
+    },
+    {
+      "path": "rendered/REF/page-1.png",
+      "bytes": 243692,
+      "sha256": "4c3d83b9a39a6f849a6a20bdb6a387b3dcf451432b4269de013b69a3691d4ee3"
+    },
+    {
+      "path": "rendered/REF_contact.png",
+      "bytes": 136926,
+      "sha256": "e88753569b400653123bc46453fc64eae565d72f12501990c148f13703f3a9cf"
+    },
+    {
+      "path": "rendered/ZH/final-1.png",
+      "bytes": 333252,
+      "sha256": "5a6150f022ed0bb0680b9792da6e5901a7694fbff0b33ff3ac81f661714ec7c1"
+    },
+    {
+      "path": "rendered/ZH/final-2.png",
+      "bytes": 324935,
+      "sha256": "ca5eefa1e091e146db4eaf6c1a487dd6cb4c252b21f57579135efcbf944e4511"
+    },
+    {
+      "path": "rendered/ZH/final-3.png",
+      "bytes": 300310,
+      "sha256": "9dc47bdd8af994cef8e9d04665257611848fcb16771d25521139bd3eb00088a1"
+    },
+    {
+      "path": "rendered/ZH/newpage-1.png",
+      "bytes": 333252,
+      "sha256": "5a6150f022ed0bb0680b9792da6e5901a7694fbff0b33ff3ac81f661714ec7c1"
+    },
+    {
+      "path": "rendered/ZH/newpage-2.png",
+      "bytes": 324935,
+      "sha256": "ca5eefa1e091e146db4eaf6c1a487dd6cb4c252b21f57579135efcbf944e4511"
+    },
+    {
+      "path": "rendered/ZH/newpage-3.png",
+      "bytes": 7373,
+      "sha256": "fd95248f28cee8d58ecd6d262e98b3417ac6f948ae3c852bc9499d58eb088c1c"
+    },
+    {
+      "path": "rendered/ZH/newpage-4.png",
+      "bytes": 300249,
+      "sha256": "54bd6d931b878ad7979d504b5ac572aa2c7a23176f317f9879d9528a99d61278"
+    },
+    {
+      "path": "rendered/ZH/page-1.png",
+      "bytes": 333252,
+      "sha256": "5a6150f022ed0bb0680b9792da6e5901a7694fbff0b33ff3ac81f661714ec7c1"
+    },
+    {
+      "path": "rendered/ZH/page-2.png",
+      "bytes": 324935,
+      "sha256": "ca5eefa1e091e146db4eaf6c1a487dd6cb4c252b21f57579135efcbf944e4511"
+    },
+    {
+      "path": "rendered/ZH/page-3.png",
+      "bytes": 7373,
+      "sha256": "fd95248f28cee8d58ecd6d262e98b3417ac6f948ae3c852bc9499d58eb088c1c"
+    },
+    {
+      "path": "rendered/ZH/page-4.png",
+      "bytes": 300249,
+      "sha256": "54bd6d931b878ad7979d504b5ac572aa2c7a23176f317f9879d9528a99d61278"
+    },
+    {
+      "path": "rendered/ZH/page-5.png",
+      "bytes": 47401,
+      "sha256": "38676321aa0e0fae89da53acc2448dc62175eb80fc767f6b3d311e74d1a90396"
+    },
+    {
+      "path": "rendered/ZH_contact.png",
+      "bytes": 580281,
+      "sha256": "f9901ee19492ebd17010c7dddb2b389c5d38f19b3499b0e4f86484763ddaba2d"
+    },
+    {
+      "path": "windows_release/COREMicrogridAgent-2.0.0-windows-x64.zip",
+      "bytes": 119928582,
+      "sha256": "8db5249148e36bca197192622c3332ffa71cb9d330d386be2d9fa2b886c2a4d1"
+    },
+    {
+      "path": "windows_release/release_manifest.json",
+      "bytes": 402,
+      "sha256": "9b863044117c13a1b6d4c411c2ba7d17dd0bbfd7ee027106d0d3aa5177283ea8"
+    }
+  ]
+}

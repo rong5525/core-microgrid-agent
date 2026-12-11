@@ -39,9 +39,12 @@ def main() -> None:
         (root / "reports/figures").mkdir(parents=True)
         (root / "runtime/uploads").mkdir(parents=True)
         (root / "runtime/models").mkdir(parents=True)
+        (root / "matlab/results_learned_patterns").mkdir(parents=True)
         shutil.copy2(ROOT / "artifacts/surrogate.joblib", root / "artifacts/surrogate.joblib")
         shutil.copy2(ROOT / "artifacts/demo_pattern_profile.json", root / "artifacts/demo_pattern_profile.json")
         shutil.copy2(ROOT / "artifacts/community_v2/community_surrogate.joblib", root / "artifacts/community_v2/community_surrogate.joblib")
+        for name in ("community_policy_comparison.csv", "SIMULINK_EXECUTION_PROVENANCE.txt"):
+            shutil.copy2(ROOT / "matlab/results_learned_patterns" / name, root / "matlab/results_learned_patterns" / name)
         for name in ("household_features.csv", "load_archetypes_bilingual.csv", "pattern_model_metrics.json"):
             shutil.copy2(ROOT / "research/public_data/processed" / name, root / "research/public_data/processed" / name)
         shutil.copy2(ROOT / "reports/figures/Fig04_learned_archetypes.png", root / "reports/figures/Fig04_learned_archetypes.png")
@@ -66,6 +69,7 @@ def main() -> None:
             _, checks["public_pattern_query"] = request(conn, "POST", "/api/chat", {"session_id": chat_id, "message": "请用公开数据总结四类社区用户画像和用电原型"}, cookie)
             _, checks["community_physics_query"] = request(conn, "POST", "/api/chat", {"session_id": chat_id, "message": "运行社区物理仿真：12户，90 kW PV，180 kWh 电池，25 kW 燃料电池，45 kW 柴油机，17点停电5小时"}, cookie)
             _, checks["community_surrogate_query"] = request(conn, "POST", "/api/chat", {"session_id": chat_id, "message": "用社区 surrogate 预测同一工况：12户，90 kW PV，180 kWh 电池，25 kW 燃料电池，45 kW 柴油机，17点停电5小时"}, cookie)
+            _, checks["simulink_policy_query"] = request(conn, "POST", "/api/chat", {"session_id": chat_id, "message": "请总结 Simulink 协调策略的峰值和成本初步结果"}, cookie)
             scenario = {"daily_load_kwh": 900, "pv_capacity_kw": 240, "battery_capacity_kwh": 400, "grid_limit_kw": 180}
             _, checks["physics_simulation"] = request(conn, "POST", "/api/simulate", scenario, cookie)
             _, checks["surrogate_prediction"] = request(conn, "POST", "/api/surrogate", scenario, cookie)
@@ -90,6 +94,8 @@ def main() -> None:
             assert checks["public_pattern_query"]["tool_result"]["tool"] == "public_pattern_atlas"
             assert checks["community_physics_query"]["tool_result"]["tool"] == "community_simulation"
             assert checks["community_surrogate_query"]["tool_result"]["tool"] == "community_surrogate"
+            assert checks["simulink_policy_query"]["tool_result"]["tool"] == "simulink_policy_evidence"
+            assert checks["simulink_policy_query"]["tool_result"]["result_source"] == "ACTUAL_SIMULINK_EXECUTION_R2026A"
             assert checks["community_physics"]["result_source"] == "PHYSICS_SIMULATION"
             assert checks["community_surrogate"]["result_source"] == "NEURAL_NETWORK_APPROXIMATION"
             assert len(checks["public_patterns"]["archetypes"]) == 4
@@ -100,6 +106,8 @@ def main() -> None:
                 "public_pattern_tool": checks["public_pattern_query"]["tool_result"]["tool"],
                 "community_physics_chat_tool": checks["community_physics_query"]["tool_result"]["tool"],
                 "community_surrogate_chat_tool": checks["community_surrogate_query"]["tool_result"]["tool"],
+                "simulink_policy_tool": checks["simulink_policy_query"]["tool_result"]["tool"],
+                "simulink_policy_answer": checks["simulink_policy_query"]["answer"],
                 "physics_source": checks["physics_simulation"]["result_source"],
                 "physics_summary": checks["physics_simulation"]["summary"],
                 "surrogate_source": checks["surrogate_prediction"]["result_source"],
@@ -112,6 +120,9 @@ def main() -> None:
                 "community_surrogate_prediction": checks["community_surrogate"]["prediction"],
                 "upload_retrain": checks["upload_retrain"],
             }
+            evidence_path = ROOT / "deliverables/Genesis_CORE_Final/evidence/http_e2e_summary.json"
+            evidence_path.parent.mkdir(parents=True, exist_ok=True)
+            evidence_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
             print(json.dumps(summary, ensure_ascii=True, indent=2))
             print("HTTP_E2E_OK")
         finally:

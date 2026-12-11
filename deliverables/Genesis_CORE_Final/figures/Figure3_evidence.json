@@ -1,0 +1,55 @@
+{
+  "simulink": {
+    "matlab": "R2026a Update 5",
+    "simulink": "26.1",
+    "peak_reduction_percent": 13.30300099331959,
+    "cost_reduction_percent": 5.8927873409946905,
+    "unmanaged": {
+      "policy": "Unmanaged",
+      "grid_import_kwh": 91.7098591510511,
+      "peak_grid_import_kw": 5.46573343708576,
+      "operating_cost_usd": 19.4938848523269,
+      "grid_export_kwh": 0
+    },
+    "managed": {
+      "policy": "Managed",
+      "grid_import_kwh": 91.7096653355089,
+      "peak_grid_import_kw": 4.73862686365804,
+      "operating_cost_usd": 18.3451516734809,
+      "grid_export_kwh": 0
+    }
+  },
+  "surrogate": {
+    "truth_source": "deterministic 15-minute Python physics simulation; synthetic scenarios",
+    "training_rows": 6400,
+    "test_rows": 1600,
+    "metrics": {
+      "grid_import_kwh": {
+        "mae": 50.70238722661865,
+        "rmse": 74.88428526530068,
+        "r2": 0.9533095574461223
+      },
+      "peak_grid_import_kw": {
+        "mae": 4.138857747948723,
+        "rmse": 6.202747912235991,
+        "r2": 0.9486645736852289
+      },
+      "operating_cost_usd": {
+        "mae": 34.843729236676516,
+        "rmse": 49.068800481817675,
+        "r2": 0.9281781996970067
+      },
+      "renewable_fraction": {
+        "mae": 0.06130588154299089,
+        "rmse": 0.0866083329150556,
+        "r2": 0.9044370360173759
+      },
+      "unserved_energy_kwh": {
+        "mae": 9.878036811757203,
+        "rmse": 28.481634773532665,
+        "r2": 0.8570948790969102
+      }
+    },
+    "speedup": 84.54728422818602
+  }
+}
