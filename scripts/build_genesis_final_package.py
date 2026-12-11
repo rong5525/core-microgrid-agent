@@ -227,9 +227,9 @@ def build_proposal(lang: str, output: Path) -> None:
     if not zh:
         doc.add_heading("1. Need, central idea, and program fit", level=1)
         paragraph(doc, "Community microgrids must plan around people as well as equipment. Two homes with the same annual energy use can create very different evening peaks because of work schedules, electric-vehicle charging, rooftop solar, or battery behavior. Today those patterns are usually studied separately from detailed power-system models, while high-fidelity simulation is too slow for thousands of interactive questions. CORE closes that gap with a local, open-weight scientific AI agent: it learns interpretable user patterns, configures an executable community model, and answers routine questions through a validated neural surrogate. The language model organizes the request; deterministic tools and versioned numerical models remain the authority for every number.", 9.0, 1.1)
-        add_figure(doc, FIG / "Figure1_CORE_High_Level_Framework.png", 5.20,
-                   "Figure 1. CORE high-level framework. Smart-meter, weather and preference data feed a local agent. Simulink supplies physics labels and verifies unfamiliar cases; the validated surrogate handles fast online predictions. Operational measurements close the calibration loop.")
-        paragraph(doc, "Figure 1 makes the division of labor explicit. The physical community supplies time-series evidence; the local agent learns transferable behavior representations and converts questions into constrained inputs; the executable model remains the authority for unfamiliar conditions. The difficult scientific problem is maintaining agreement among these layers as devices, seasons and user routines change. CORE will therefore report both prediction quality and how reliably the agent recognizes that it should defer to physics.", 8.65, 1.0)
+        add_figure(doc, FIG / "Figure1_CORE_High_Level_Framework.png", 4.30,
+                   "Figure 1. CORE high-level framework. Smart-meter, weather and preference data feed a local agent. The Simulink digital twin supplies physics labels and verifies unfamiliar cases; the validated surrogate handles fast online predictions. Operational measurements close the calibration loop.")
+        paragraph(doc, "Figure 1 makes the division of labor explicit. The physical community supplies time-series evidence; the local agent learns transferable behavior representations and converts questions into constrained inputs; the Simulink digital twin remains the numerical authority for unfamiliar conditions. The difficult scientific problem is maintaining agreement among these layers as devices, seasons and user routines change. CORE will therefore report both prediction quality and how reliably the agent recognizes that it should defer to physics.", 8.65, 1.0)
         doc.add_heading("Hypothesis and objectives", level=2)
         paragraph(doc, "Our hypothesis is that a locally deployable, evidence-grounded agent can preserve user privacy and physical accountability while reducing the time from a community question to a defensible operating recommendation. We will:", 8.8, 0.5)
         bullet(doc, "learn a compact atlas of ordinary, EV, PV, and behind-the-meter battery behaviors, including uncertainty and household-level adaptation;")
@@ -245,9 +245,9 @@ def build_proposal(lang: str, output: Path) -> None:
     else:
         doc.add_heading("1. 需求、核心思想与项目契合度", level=1)
         paragraph(doc, "社区微电网既要考虑设备，也要考虑人的行为。即使两户家庭全年用电量相同，工作作息、电动车充电、屋顶光伏和户用电池也可能造成完全不同的晚高峰。现有研究往往把用户行为与详细电力系统模型分开处理，而高保真仿真又难以在交互式场景中反复运行数千次。CORE 用本地、开放权重的科学智能体连接这两部分：先学习可解释的用户模式，再配置可执行的社区模型，并由经过验证的神经网络代理快速回答常规问题。语言模型只负责理解和组织任务；所有数值均由确定性工具和版本化数值模型给出。", 9.0, 1.1)
-        add_figure(doc, FIG / "Figure1_CORE_High_Level_Framework.png", 5.20,
-                   "图 1. CORE 高层框架。电表、天气和用户偏好进入本地智能体；Simulink 产生物理标签并验证陌生工况；经验证的代理模型负责快速在线预测；实际运行数据持续用于校准。")
-        paragraph(doc, "图 1 明确了三层的职责边界：物理社区提供分时证据，本地智能体学习可迁移的行为表示并把问题转换成受约束的输入，可执行模型则对陌生工况保留最终数值权。真正的科学难点，是当设备、季节和用户作息改变时仍让三层保持一致。因此，CORE 不仅报告预测精度，还将量化智能体能否可靠识别何时必须回到物理模型。", 8.65, 1.0)
+        add_figure(doc, FIG / "Figure1_CORE_High_Level_Framework.png", 4.30,
+                   "图 1. CORE 高层框架。电表、天气和用户偏好进入本地智能体；Simulink 数字孪生产生物理标签并验证陌生工况；经验证的代理模型负责快速在线预测；实际运行数据持续用于校准。")
+        paragraph(doc, "图 1 明确了三层的职责边界：物理社区提供分时证据，本地智能体学习可迁移的行为表示并把问题转换成受约束的输入，Simulink 数字孪生则对陌生工况保留最终数值权。真正的科学难点，是当设备、季节和用户作息改变时仍让三层保持一致。因此，CORE 不仅报告预测精度，还将量化智能体能否可靠识别何时必须回到物理模型。", 8.65, 1.0)
         doc.add_heading("科学假设与研究目标", level=2)
         paragraph(doc, "我们的假设是：一个可本地部署、以证据为基础的智能体，能够在保护用户隐私并保持物理可信度的同时，大幅缩短从社区问题到可执行建议的时间。具体目标是：", 8.8, 0.5)
         bullet(doc, "建立普通负荷、电动车、光伏和表后电池的紧凑行为图谱，并给出不确定性和住户级适配；")
@@ -265,7 +265,7 @@ def build_proposal(lang: str, output: Path) -> None:
     if not zh:
         doc.add_heading("2. Research plan and closed-loop workflow", level=1)
         paragraph(doc, "The user can upload interval data or describe a new scenario in ordinary language. The agent converts the request into a constrained configuration, selects a deterministic simulator or the versioned surrogate, checks units and operating limits, and returns the result with its source. Unknown or high-uncertainty cases are sent to Simulink; only verified trajectories become new training data.", 9.0, 1.0)
-        add_figure(doc, FIG / "Figure2_Local_Agent_Demo.png", 5.20,
+        add_figure(doc, FIG / "Figure2_Local_Agent_Demo.png", 4.85,
                    "Figure 2. Working local-agent demonstration captured from a real authenticated run. The first query retrieves measured-data behavior classes; the second executes a deterministic community simulation. The trace identifies the tool and numerical source, including deterministic fallback when the language server is unavailable.")
         paragraph(doc, "Each request produces two outputs: an answer for the user and an evidence record for the researcher. The record preserves normalized inputs, selected tool, data and model version, range checks, and the reason for any fallback. During development, disagreements between the surrogate and Simulink become targeted retraining cases. This turns the demonstration into a closed experimental pipeline rather than a one-way conversational interface.", 8.55, 1.0)
         doc.add_heading("Work packages and validation", level=2)
@@ -286,7 +286,7 @@ def build_proposal(lang: str, output: Path) -> None:
     else:
         doc.add_heading("2. 研究方案与闭环流程", level=1)
         paragraph(doc, "用户可以上传分时数据，也可以用日常语言描述新工况。智能体把请求转换为有约束的配置，选择确定性仿真器或版本化代理模型，检查单位和运行边界，并在回答中标明数值来源。未知或不确定度高的工况会转交 Simulink；只有经过物理验证的轨迹才能进入新的训练集。", 9.0, 1.0)
-        add_figure(doc, FIG / "Figure2_Local_Agent_Demo.png", 5.20,
+        add_figure(doc, FIG / "Figure2_Local_Agent_Demo.png", 4.85,
                    "图 2. 从真实登录运行中截取的本地智能体演示。第一次查询调用实测数据的行为分类，第二次运行确定性社区仿真；右侧轨迹明确列出工具和数值来源，并在语言服务器不可用时标明确定性降级。")
         paragraph(doc, "每次请求都会形成两类输出：面向用户的答案，以及面向研究人员的证据记录。证据记录保留规范化输入、所选工具、数据和模型版本、范围检查以及回退原因。开发过程中，代理模型与 Simulink 的分歧会被保存为定向再训练工况。这样，演示系统就成为可闭环验证的实验流程，而不是单向聊天界面。", 8.55, 1.0)
         doc.add_heading("研究任务与验证方法", level=2)

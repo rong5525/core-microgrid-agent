@@ -1,5 +1,5 @@
 {
-  "built_utc": "2026-12-11T13:59:22.158096+00:00",
+  "built_utc": "2026-12-11T14:28:20.553167+00:00",
   "project": "CORE: Local Scientific AI Agent for Auditable Community-Microgrid Digital Twins",
   "page_limit": "three pages per proposal; references separate",
   "files": [
@@ -10,28 +10,28 @@
     },
     {
       "path": "documents/CORE_Genesis_PreProposal_EN.docx",
-      "bytes": 1082953,
-      "sha256": "468dfb3e58addae0563815d9b1ba2e9faeaaa9065043012e484bd4593175d758"
+      "bytes": 861308,
+      "sha256": "088da10ea777408fe9a42d2adea08d752681a29aaa0888d5947f8dafd6390112"
     },
     {
       "path": "documents/CORE_Genesis_PreProposal_EN.pdf",
-      "bytes": 682086,
-      "sha256": "e75abf781fb6854702b7eff44cfeaaa3a91a70f482012986e7cf3140641a5a47"
+      "bytes": 711675,
+      "sha256": "367750a4a587a441dd2fab5478091edf8fa9b50b9927f2f4f8eadb071df7a321"
     },
     {
       "path": "documents/CORE_Genesis_PreProposal_ZH.docx",
-      "bytes": 1083318,
-      "sha256": "0028845dcc5037904b1b4c74b128ffbd2b9364a7e12f99edaf25ea57897f5c60"
+      "bytes": 861675,
+      "sha256": "31efee2f1e0d1e7f6786170c7cee3223cd4a601c928def5c0fa6461cc59fed4d"
     },
     {
       "path": "documents/CORE_Genesis_PreProposal_ZH.pdf",
-      "bytes": 1234830,
-      "sha256": "5875b8235ffd9d5a96bb6a684487438b1f22f125dc15e25666d346f2bb0f7516"
+      "bytes": 1264595,
+      "sha256": "dcb9309885845774644f44afbe630f73cca8d34b2fb3aeb7e9f8cc413ecd7222"
     },
     {
       "path": "documents/CORE_References_and_Public_Data_Evidence.docx",
       "bytes": 40145,
-      "sha256": "c1a4b457f747f377eb9fd1af6b6ec8639bc6b3eab62614a6c28ff45f3580316b"
+      "sha256": "5730dfbd35deb2978579c27928702f4b97dbc047653676b51ffcfa614532d564"
     },
     {
       "path": "documents/CORE_References_and_Public_Data_Evidence.md",
@@ -125,18 +125,18 @@
     },
     {
       "path": "figures/Figure1_CORE_High_Level_Framework.pdf",
-      "bytes": 28329,
-      "sha256": "144ca82fef1eef76895f005daeefdbc73b1c71772046d4d9e0bcfeabc33f1cc9"
+      "bytes": 264525,
+      "sha256": "5001421ddfb9b748f01e7c692d39610b1cc829e3e7a8799198e99890b465c8ed"
     },
     {
       "path": "figures/Figure1_CORE_High_Level_Framework.png",
-      "bytes": 418240,
-      "sha256": "11598dfe69c02d53948109fe3fb4ba3d73a3fad0f22b24e25373f3cbd0056722"
+      "bytes": 190176,
+      "sha256": "e9be77b3822af1ebbcdac34489c7d9c899564bd47a99df8fa17a9dc3b4c2bc98"
     },
     {
-      "path": "figures/Figure1_CORE_High_Level_Framework.svg",
-      "bytes": 108551,
-      "sha256": "6e9a77780d7c2a4bdf9754a9845d0f679251ccbb51d4d253e5fd96e908d4b358"
+      "path": "figures/Figure1_CORE_High_Level_Framework_PowerPoint_r2.pptx",
+      "bytes": 32325,
+      "sha256": "573b5fdf4ded0925c2f259773753d80607b76e1e610ffc1e41784ecc47c495f5"
     },
     {
       "path": "figures/Figure2_Local_Agent_Demo.html",
@@ -205,13 +205,13 @@
     },
     {
       "path": "rendered/EN/final-1.png",
-      "bytes": 583685,
-      "sha256": "467cb81781406c1a9d4f88e29f81f535c7a3e5ab3e05d1ff45bd8b7b327c5828"
+      "bytes": 647857,
+      "sha256": "25780705e338a39904c2025f432e82e34139abc973ea6df5e617600d32a3f426"
     },
     {
       "path": "rendered/EN/final-2.png",
-      "bytes": 604180,
-      "sha256": "6b78c3eda00ce96e0a5db078ec0b3b83028d2282cc07a1986d260c5cc6eb3565"
+      "bytes": 578838,
+      "sha256": "b3916be14d77e2fef8964698f3bebbb6f07256df14ee5ad7efb2419a5ea7c9f9"
     },
     {
       "path": "rendered/EN/final-3.png",
@@ -250,13 +250,13 @@
     },
     {
       "path": "rendered/ZH/final-1.png",
-      "bytes": 779460,
-      "sha256": "933648569f7c24b6e60785f68e967ab50f43b1d909b264924cbfd064a0785570"
+      "bytes": 844645,
+      "sha256": "cc920e17524e3d57b356434210c182f4f4d1b0cb3095fc797b6c3c3087734b28"
     },
     {
       "path": "rendered/ZH/final-2.png",
-      "bytes": 779630,
-      "sha256": "5c8473245cc5048ede0c0306fe9b57ecde890ca6fdd04c5e5c1021808db16d24"
+      "bytes": 754298,
+      "sha256": "f645556c352f34a379a51e6865c1ede453fa0456e4044fa65fc6e67556ac6c2c"
     },
     {
       "path": "rendered/ZH/final-3.png",

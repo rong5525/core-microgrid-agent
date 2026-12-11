@@ -345,7 +345,8 @@ def make_results_composites() -> None:
 
 def main() -> None:
     setup()
-    make_framework()
+    # Figure 1 is authored as editable PowerPoint vector artwork by
+    # scripts/build_figure1_powerpoint.mjs. Do not overwrite it here.
     make_agent_demo_html()
     make_results_composites()
     print(OUT)
