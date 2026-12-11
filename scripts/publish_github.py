@@ -40,16 +40,20 @@ def main() -> None:
     pages_status, pages = request(token, "POST", base + "/pages", {"source": {"branch": "main", "path": "/docs"}})
     if pages_status in (409, 422):
         pages_status, pages = request(token, "PUT", base + "/pages", {"source": {"branch": "main", "path": "/docs"}, "cname": "core.yuhong.li"})
-    rel_status, release = request(token, "POST", base + "/releases", {"tag_name": "v2.0.0", "target_commitish": "main", "name": "CORE Community Load Intelligence & Microgrid Surrogate v2.0.0", "body": "Windows one-dir release with a measured-public-data load atlas, four proposal archetypes, a deterministic 15-minute multi-house microgrid (PV, battery, fuel cell, diesel, grid and outage), an 8,000-case multi-output neural surrogate, and 23 bilingual proposal figures. Public raw data, live databases, logs, uploads and credentials are excluded. See the bilingual evidence pack, MODEL_CARD.md and MATLAB_STATUS.md for metrics and execution boundaries.", "draft": False, "prerelease": False})
+    release_payload = {"tag_name": "v2.0.0", "target_commitish": "main", "name": "CORE Community Microgrid Scientific Agent v2.0.0", "body": "Windows one-dir release with measured-public-data H1–H7 behavior evidence, an actual MATLAB R2026a/Simulink six-pattern and coordinated-policy run, deterministic 15-minute community physics, an 8,000-case multi-output neural surrogate, local Qwen3-4B integration, and the final bilingual three-page Genesis proposal package. The proposal distinguishes measured data, synthetic assumptions, actual Simulink execution, and neural approximation. Public raw data, live databases, logs, uploads and credentials are excluded.", "draft": False, "prerelease": False}
+    rel_status, release = request(token, "POST", base + "/releases", release_payload)
     if rel_status == 422:
         rel_status, release = request(token, "GET", base + "/releases/tags/v2.0.0")
+        request(token, "PATCH", base + f"/releases/{release['id']}", release_payload)
     zip_path = ROOT / "release/COREMicrogridAgent-2.0.0-windows-x64.zip"
     assets = release.get("assets", [])
     asset = next((a for a in assets if a.get("name") == zip_path.name), None)
-    upload_status = "existing"
-    if not asset:
-        upload_url = release["upload_url"].split("{", 1)[0] + "?" + urllib.parse.urlencode({"name": zip_path.name})
-        upload_status, asset = request(token, "POST", upload_url, raw=zip_path.read_bytes(), content_type=mimetypes.guess_type(zip_path.name)[0] or "application/zip")
+    if asset:
+        delete_status, _ = request(token, "DELETE", base + f"/releases/assets/{asset['id']}")
+        if delete_status not in (204,):
+            raise RuntimeError(f"Failed to replace existing release asset: HTTP {delete_status}")
+    upload_url = release["upload_url"].split("{", 1)[0] + "?" + urllib.parse.urlencode({"name": zip_path.name})
+    upload_status, asset = request(token, "POST", upload_url, raw=zip_path.read_bytes(), content_type=mimetypes.guess_type(zip_path.name)[0] or "application/zip")
     print(json.dumps({"pages_status": pages_status, "pages_url": pages.get("html_url"), "release_status": rel_status, "release_url": release.get("html_url"), "asset_status": upload_status, "asset_url": asset.get("browser_download_url") if asset else None}, indent=2))
 
 
