@@ -1,1 +1,1 @@
-window.CORE_TUNNEL_URL = "https://cloud-use-matthew-airlines.trycloudflare.com";
+window.CORE_TUNNEL_URL = "https://statement-recording-airlines-pas.trycloudflare.com";
