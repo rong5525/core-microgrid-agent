@@ -1,11 +1,11 @@
 {
-  "base_url": "https://cloud-use-matthew-airlines.trycloudflare.com",
+  "base_url": "https://statement-recording-airlines-pas.trycloudflare.com",
   "http_ok": true,
   "login_ok": true,
   "setup_required": false,
   "llm_available": true,
   "pattern_tool": "load_pattern",
-  "pattern_answer_preview": "当前负荷 pattern 分析结果如下：\n\n- **基荷**：87.65 kW\n- **峰值负荷**：337.04 kW，峰值时段为 8:00、9:00、10:00、16:00、17:00、18:00\n- **工作日平均负荷**：137.0 kW，周末平均负荷：119.6 kW，周末负荷比工作日低 12.71%\n- **温度敏感性**：每摄氏度升高，负荷增加 2.96 kW（高温），降低 1.32 kW（低温）\n- **EV 或夜间充电**：检测到，有 35 天疑似 EV 充",
+  "pattern_answer_preview": "当前负荷 pattern 分析结果如下：\n\n- **基荷**：87.65 kW  \n- **峰值负荷**：337.04 kW  \n- **峰值时段**：8:00-10:00, 16:00-18:00  \n- **负荷因子**：0.392  \n- **工作日平均负荷**：137.0 kW  \n- **周末平均负荷**：119.6 kW  \n- **周末负荷差异百分比**：-12.71%  \n- **温度敏感性**：  \n  - 热度每摄氏度增加负荷：2.96 kW  \n  - ",
   "physics_source": "PHYSICS_SIMULATION",
   "physics_summary": {
     "daily_grid_import_kwh": 100.92727136623297,
@@ -38,5 +38,5 @@
   "community_surrogate_chat_tool": "community_surrogate",
   "simulink_policy_tool": "simulink_policy_evidence",
   "simulink_policy_source": "ACTUAL_SIMULINK_EXECUTION_R2026A",
-  "simulink_policy_answer": "**Simulink 协调策略初步结果总结：**\n\n- **峰值降低**：13.30%  \n- **成本降低**：5.89%  \n- **能量变化**：-0.02%（微小变化，可忽略）  \n- **电网进口电量**：  \n  - **未管理策略**：91.71 kWh  \n  - **管理策略**：91.71 kWh  \n- **电网进口峰值功率**：  \n  - **未管理策略**：5.47 kW  \n  - **管理策略**：4.74 kW  \n- **运行成本**：  \n  - **未管理策略**：19.49 USD  \n  - **管理策略**：18.35 USD  \n- **策略描述**：保留每日电动车能源，将灵活充电转移至夜间/光伏时段，实施平衡的6 kWh社区电池充放电转移。  \n- **数据来源**：**ACTUAL_SIMULINK_EXECUTION_R2026A**（物理仿真结果）。"
+  "simulink_policy_answer": "**Simulink 协调策略初步结果总结：**\n\n- **峰值削减比例**：13.30%  \n- **成本削减比例**：5.89%  \n- **能量变化比例**：-0.02%（微小变化，可忽略）  \n- **电网进口电量（kWh）**：  \n  - 未管理策略：91.71  \n  - 管理策略：91.71  \n- **峰值电网进口功率（kW）**：  \n  - 未管理策略：5.47  \n  - 管理策略：4.74  \n- **运行成本（美元）**：  \n  - 未管理策略：19.49  \n  - 管理策略：18.35  \n- **策略描述**：保留每日电动车能源，将灵活充电转移至夜间/光伏时段，实施平衡的6 kWh社区电池充放电转移。  \n- **限制**：基于测量的公共用户画像形状；合成电价和演示策略。此为实际 Simulink 执行结果，非神经网络近似输出。  \n- **数据来源**：Simulink 执行（R2026A），模型：CORE_LearnedPattern_Microgrid.slx。"
 }

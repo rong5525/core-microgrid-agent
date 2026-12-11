@@ -136,19 +136,46 @@ def community_from_payload(data: dict[str, Any]) -> CommunityScenario:
 def community_from_prompt(prompt: str) -> CommunityScenario:
     s = CommunityScenario()
     patterns = {
-        "houses": r"(?:houses?|homes?|户|房屋)[^0-9]{0,10}([0-9]+)",
-        "mean_house_daily_kwh": r"(?:per.?house|每户)[^0-9]{0,10}([0-9]+(?:\.[0-9]+)?)",
-        "pv_capacity_kw": r"(?:PV|solar|光伏)[^0-9]{0,12}([0-9]+(?:\.[0-9]+)?)",
-        "battery_capacity_kwh": r"(?:battery|电池)[^0-9]{0,12}([0-9]+(?:\.[0-9]+)?)",
-        "fuel_cell_capacity_kw": r"(?:fuel.?cell|燃料电池)[^0-9]{0,12}([0-9]+(?:\.[0-9]+)?)",
-        "diesel_capacity_kw": r"(?:diesel|柴油机|柴油发电机)[^0-9]{0,12}([0-9]+(?:\.[0-9]+)?)",
-        "grid_limit_kw": r"(?:grid.?limit|并网限额|电网限额)[^0-9]{0,10}([0-9]+(?:\.[0-9]+)?)",
-        "outage_duration_h": r"(?:outage|停电)[^0-9]{0,12}([0-9]+(?:\.[0-9]+)?)",
+        "houses": [
+            r"([0-9]+)\s*(?:houses?|homes?|户|房屋)",
+            r"(?:houses?|homes?|户数|房屋数)[^0-9]{0,10}([0-9]+)",
+        ],
+        "mean_house_daily_kwh": [
+            r"(?:per.?house|每户)[^0-9]{0,10}([0-9]+(?:\.[0-9]+)?)",
+        ],
+        "pv_capacity_kw": [
+            r"([0-9]+(?:\.[0-9]+)?)\s*(?:kW)?\s*(?:PV|solar|光伏)",
+            r"(?:PV|solar|光伏)[^0-9]{0,12}([0-9]+(?:\.[0-9]+)?)",
+        ],
+        "battery_capacity_kwh": [
+            r"([0-9]+(?:\.[0-9]+)?)\s*(?:kWh)?\s*(?:battery|电池|储能)",
+            r"(?:battery|电池|储能)[^0-9]{0,12}([0-9]+(?:\.[0-9]+)?)",
+        ],
+        "fuel_cell_capacity_kw": [
+            r"([0-9]+(?:\.[0-9]+)?)\s*(?:kW)?\s*(?:fuel.?cell|燃料电池)",
+            r"(?:fuel.?cell|燃料电池)[^0-9]{0,12}([0-9]+(?:\.[0-9]+)?)",
+        ],
+        "diesel_capacity_kw": [
+            r"([0-9]+(?:\.[0-9]+)?)\s*(?:kW)?\s*(?:diesel|柴油机|柴油发电机)",
+            r"(?:diesel|柴油机|柴油发电机)[^0-9]{0,12}([0-9]+(?:\.[0-9]+)?)",
+        ],
+        "grid_limit_kw": [
+            r"(?:grid.?limit|并网限额|电网限额)[^0-9]{0,10}([0-9]+(?:\.[0-9]+)?)",
+        ],
+        "outage_start_hour": [
+            r"([0-9]+(?:\.[0-9]+)?)\s*(?:点|时|:00)?\s*(?:开始)?(?:停电|outage)",
+            r"(?:outage.?start|停电开始)[^0-9]{0,10}([0-9]+(?:\.[0-9]+)?)",
+        ],
+        "outage_duration_h": [
+            r"(?:停电|outage)[^0-9]{0,12}([0-9]+(?:\.[0-9]+)?)\s*(?:hours?|h|小时)",
+        ],
     }
-    for field, pattern in patterns.items():
-        match = re.search(pattern, prompt, re.IGNORECASE)
-        if match:
-            setattr(s, field, int(match.group(1)) if field == "houses" else float(match.group(1)))
+    for field, candidates in patterns.items():
+        for pattern in candidates:
+            match = re.search(pattern, prompt, re.IGNORECASE)
+            if match:
+                setattr(s, field, int(match.group(1)) if field == "houses" else float(match.group(1)))
+                break
     if re.search(r"resilien|韧性|停电", prompt, re.IGNORECASE): s.control_mode = "resilience"
     elif re.search(r"low.?carbon|低碳", prompt, re.IGNORECASE): s.control_mode = "low_carbon"
     return s

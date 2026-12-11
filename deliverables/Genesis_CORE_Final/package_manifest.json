@@ -1,5 +1,5 @@
 {
-  "built_utc": "2026-12-11T07:51:58.111840+00:00",
+  "built_utc": "2026-12-11T12:35:08.061777+00:00",
   "project": "CORE: Local Scientific AI Agent for Auditable Community-Microgrid Digital Twins",
   "page_limit": "three pages per proposal; references separate",
   "files": [
@@ -90,8 +90,8 @@
     },
     {
       "path": "evidence/public_e2e_latest.json",
-      "bytes": 2835,
-      "sha256": "4af2835aad3e05e64e6e95517ec017ceb9421217b1a193efcc30031596cff9d8"
+      "bytes": 2961,
+      "sha256": "f689501b7027ed5362b3c5478636de526ace6b101d31922bdc75c2d1e0e8baa8"
     },
     {
       "path": "evidence/release_cleanliness_audit.json",
@@ -315,13 +315,13 @@
     },
     {
       "path": "windows_release/COREMicrogridAgent-2.0.0-windows-x64.zip",
-      "bytes": 119928582,
-      "sha256": "8db5249148e36bca197192622c3332ffa71cb9d330d386be2d9fa2b886c2a4d1"
+      "bytes": 119929594,
+      "sha256": "b176d583d9dadbf008eac1e00a8515586b080702f7567c58a5a5c9d93cc41372"
     },
     {
       "path": "windows_release/release_manifest.json",
       "bytes": 402,
-      "sha256": "9b863044117c13a1b6d4c411c2ba7d17dd0bbfd7ee027106d0d3aa5177283ea8"
+      "sha256": "b073b0863ff86db3ed72f40d3313bc1c10718095b9c22b36a908f34e560f2755"
     }
   ]
 }

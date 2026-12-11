@@ -12,7 +12,7 @@ from core_microgrid.db import Database, verify_password, password_hash
 from core_microgrid.patterns import analyze_patterns
 from core_microgrid.simulation import Scenario, simulate_day
 from core_microgrid.community import CommunityScenario, load_archetypes, simulate_community
-from core_microgrid.agent import ModelRegistry, MicrogridAgent
+from core_microgrid.agent import ModelRegistry, MicrogridAgent, community_from_prompt
 from core_microgrid.llm import LocalLLM
 
 
@@ -41,6 +41,20 @@ class PatternTests(unittest.TestCase):
 
 
 class CommunityPhysicsTests(unittest.TestCase):
+    def test_prompt_parser_binds_numbers_to_units_and_assets(self):
+        s = community_from_prompt(
+            "运行社区物理仿真：12户，90 kW PV，180 kWh 电池，25 kW 燃料电池，"
+            "45 kW 柴油机，17点停电5小时"
+        )
+        self.assertEqual(s.houses, 12)
+        self.assertEqual(s.pv_capacity_kw, 90)
+        self.assertEqual(s.battery_capacity_kwh, 180)
+        self.assertEqual(s.fuel_cell_capacity_kw, 25)
+        self.assertEqual(s.diesel_capacity_kw, 45)
+        self.assertEqual(s.outage_start_hour, 17)
+        self.assertEqual(s.outage_duration_h, 5)
+        self.assertEqual(s.control_mode, "resilience")
+
     def test_community_energy_balance_with_outage(self):
         s = CommunityScenario(outage_start_hour=16, outage_duration_h=6, grid_limit_kw=35,
                               pv_capacity_kw=110, battery_capacity_kwh=200,
