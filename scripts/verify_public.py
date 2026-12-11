@@ -55,6 +55,7 @@ def main() -> None:
         _, public_chat = call(conn, "POST", "/api/chat", {"session_id": created["id"], "message": "请用公开数据总结四类社区用户画像和用电原型"}, cookie)
         _, community_chat = call(conn, "POST", "/api/chat", {"session_id": created["id"], "message": "运行社区物理仿真：12户，90 kW PV，180 kWh 电池，25 kW 燃料电池，45 kW 柴油机，17点停电5小时"}, cookie)
         _, community_surrogate_chat = call(conn, "POST", "/api/chat", {"session_id": created["id"], "message": "用社区 surrogate 预测同一工况"}, cookie)
+        _, simulink_policy_chat = call(conn, "POST", "/api/chat", {"session_id": created["id"], "message": "请总结 Simulink 协调策略的峰值和成本初步结果"}, cookie)
         summary = {
             "base_url": sys.argv[1], "http_ok": True, "login_ok": login["ok"],
             "setup_required": status["setup_required"], "llm_available": status["llm"]["available"],
@@ -67,6 +68,9 @@ def main() -> None:
             "community_physics_chat_tool": community_chat["tool_result"]["tool"],
             "community_surrogate_source": community_surrogate["result_source"],
             "community_surrogate_chat_tool": community_surrogate_chat["tool_result"]["tool"],
+            "simulink_policy_tool": simulink_policy_chat["tool_result"]["tool"],
+            "simulink_policy_source": simulink_policy_chat["tool_result"]["result_source"],
+            "simulink_policy_answer": simulink_policy_chat["answer"],
         }
         log_path = Path(__file__).resolve().parents[1] / "artifacts/validation_logs/public_e2e_latest.json"
         log_path.parent.mkdir(parents=True, exist_ok=True)

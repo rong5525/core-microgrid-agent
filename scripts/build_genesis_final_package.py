@@ -437,6 +437,7 @@ def copy_evidence() -> None:
         (ROOT / "artifacts" / "community_v2" / "community_surrogate.metrics.json", EVIDENCE / "community_surrogate.metrics.json"),
         (FIG / "Figure2_Local_Agent_Demo_Evidence.json", EVIDENCE / "Figure2_Local_Agent_Demo_Evidence.json"),
         (FIG / "Figure3_evidence.json", EVIDENCE / "Figure3_evidence.json"),
+        (ROOT / "artifacts" / "validation_logs" / "public_e2e_latest.json", EVIDENCE / "public_e2e_latest.json"),
         (ROOT / "matlab" / "CORE_LearnedPattern_Microgrid.slx", MODELS / "CORE_LearnedPattern_Microgrid.slx"),
         (ROOT / "matlab" / "build_and_run_learned_patterns.m", MODELS / "build_and_run_learned_patterns.m"),
         (ROOT / "matlab" / "inputs" / "learned_patterns_15min.csv", MODELS / "learned_patterns_15min.csv"),

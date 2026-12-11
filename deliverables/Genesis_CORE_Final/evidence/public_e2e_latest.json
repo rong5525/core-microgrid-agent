@@ -1,0 +1,42 @@
+{
+  "base_url": "https://cloud-use-matthew-airlines.trycloudflare.com",
+  "http_ok": true,
+  "login_ok": true,
+  "setup_required": false,
+  "llm_available": true,
+  "pattern_tool": "load_pattern",
+  "pattern_answer_preview": "当前负荷 pattern 分析结果如下：\n\n- **基荷**：87.65 kW\n- **峰值负荷**：337.04 kW，峰值时段为 8:00、9:00、10:00、16:00、17:00、18:00\n- **工作日平均负荷**：137.0 kW，周末平均负荷：119.6 kW，周末负荷比工作日低 12.71%\n- **温度敏感性**：每摄氏度升高，负荷增加 2.96 kW（高温），降低 1.32 kW（低温）\n- **EV 或夜间充电**：检测到，有 35 天疑似 EV 充",
+  "physics_source": "PHYSICS_SIMULATION",
+  "physics_summary": {
+    "daily_grid_import_kwh": 100.92727136623297,
+    "peak_grid_import_kw": 30.537140122399183,
+    "daily_cost_usd": 9.289786364700184,
+    "renewable_fraction": 0.777179880132105,
+    "unserved_energy_kwh": 0.0,
+    "curtailed_energy_kwh": 0.0,
+    "grid_export_kwh": 171.46442634742738,
+    "load_energy_kwh": 823.8400000000001,
+    "pv_energy_kwh": 811.7362987954609,
+    "physics_source": "deterministic_python_discrete_time_v1"
+  },
+  "surrogate_source": "NEURAL_NETWORK_APPROXIMATION",
+  "surrogate_prediction": {
+    "daily_grid_import_kwh": 175.3124387456989,
+    "peak_grid_import_kw": 27.802421953010935,
+    "daily_cost_usd": 26.972871446298697,
+    "renewable_fraction": 0.7849640802397554,
+    "unserved_energy_kwh": 0.8160472911953534,
+    "result_source": "neural_network_surrogate_approximation",
+    "model_version": "1.0.0"
+  },
+  "public_archetypes": 4,
+  "proposal_figures": 23,
+  "public_pattern_chat_tool": "public_pattern_atlas",
+  "community_physics_source": "PHYSICS_SIMULATION",
+  "community_physics_chat_tool": "community_simulation",
+  "community_surrogate_source": "NEURAL_NETWORK_APPROXIMATION",
+  "community_surrogate_chat_tool": "community_surrogate",
+  "simulink_policy_tool": "simulink_policy_evidence",
+  "simulink_policy_source": "ACTUAL_SIMULINK_EXECUTION_R2026A",
+  "simulink_policy_answer": "**Simulink 协调策略初步结果总结：**\n\n- **峰值降低**：13.30%  \n- **成本降低**：5.89%  \n- **能量变化**：-0.02%（微小变化，可忽略）  \n- **电网进口电量**：  \n  - **未管理策略**：91.71 kWh  \n  - **管理策略**：91.71 kWh  \n- **电网进口峰值功率**：  \n  - **未管理策略**：5.47 kW  \n  - **管理策略**：4.74 kW  \n- **运行成本**：  \n  - **未管理策略**：19.49 USD  \n  - **管理策略**：18.35 USD  \n- **策略描述**：保留每日电动车能源，将灵活充电转移至夜间/光伏时段，实施平衡的6 kWh社区电池充放电转移。  \n- **数据来源**：**ACTUAL_SIMULINK_EXECUTION_R2026A**（物理仿真结果）。"
+}

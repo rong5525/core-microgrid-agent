@@ -1,5 +1,5 @@
 {
-  "built_utc": "2026-12-11T07:43:37.989347+00:00",
+  "built_utc": "2026-12-11T07:51:58.111840+00:00",
   "project": "CORE: Local Scientific AI Agent for Auditable Community-Microgrid Digital Twins",
   "page_limit": "three pages per proposal; references separate",
   "files": [
@@ -87,6 +87,11 @@
       "path": "evidence/local_qwen_verification.json",
       "bytes": 877,
       "sha256": "ee4e39b41ab08440a9ee3f639e6c20b0bd99b3369211e0b5e406c764d493d777"
+    },
+    {
+      "path": "evidence/public_e2e_latest.json",
+      "bytes": 2835,
+      "sha256": "4af2835aad3e05e64e6e95517ec017ceb9421217b1a193efcc30031596cff9d8"
     },
     {
       "path": "evidence/release_cleanliness_audit.json",
