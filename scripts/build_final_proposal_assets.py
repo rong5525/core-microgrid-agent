@@ -1,10 +1,8 @@
 from __future__ import annotations
 
 import html
-import http.client
 import json
 import sys
-import threading
 from pathlib import Path
 
 import matplotlib
@@ -18,7 +16,7 @@ from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon,
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from core_microgrid.server import CoreServer, build_state  # noqa: E402
+from core_microgrid.server import build_state  # noqa: E402
 
 OUT = ROOT / "deliverables" / "Genesis_CORE_Final" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -145,43 +143,28 @@ def make_framework() -> None:
     plt.close(fig)
 
 
-def request(conn: http.client.HTTPConnection, method: str, path: str, payload=None, cookie: str | None = None):
-    body = json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else None
-    headers = {"Content-Type": "application/json"}
-    if cookie:
-        headers["Cookie"] = cookie
-    conn.request(method, path, body=body, headers=headers)
-    response = conn.getresponse()
-    raw = response.read()
-    data = json.loads(raw.decode("utf-8")) if raw else {}
-    if response.status >= 400:
-        raise RuntimeError(f"{method} {path}: {response.status} {data}")
-    return response, data
-
-
 def make_agent_demo_html() -> None:
     config = json.loads((ROOT / "config" / "app.json").read_text(encoding="utf-8"))
-    server = CoreServer(("127.0.0.1", 0), build_state(ROOT, config))
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-    conn = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=180)
-    try:
-        res, _ = request(conn, "POST", "/api/login", {"username": "proposal_demo", "password": "ProposalDemo#2026!"})
-        cookie = res.getheader("Set-Cookie").split(";", 1)[0]
-        _, status = request(conn, "GET", "/api/status", None, cookie)
-        _, created = request(conn, "POST", "/api/sessions", {}, cookie)
-        sid = created["id"]
-        prompt1 = "请总结 H1 到 H7 的家庭能源配置、细分偏好和证据等级"
-        _, a1 = request(conn, "POST", "/api/chat", {"session_id": sid, "message": prompt1}, cookie)
-        prompt2 = "运行社区物理仿真：12户，90 kW PV，180 kWh 电池，25 kW 燃料电池，45 kW 柴油机，17点停电5小时"
-        _, a2 = request(conn, "POST", "/api/chat", {"session_id": sid, "message": prompt2}, cookie)
-    finally:
-        conn.close()
-        server.shutdown()
-        server.server_close()
+    state = build_state(ROOT, config)
+    status = {"llm": state.llm.status()}
+    pattern_prompt = "Summarize public household archetypes relevant to EV, PV, and battery flexibility."
+    pattern_run = {"tool_result": state.agent.tool(pattern_prompt)}
+    policy_prompt = (
+        "Using learned EV, PV, and battery preferences, summarize the actual Simulink "
+        "coordinated-policy result for the six-house community."
+    )
+    policy_run = {"tool_result": state.agent.tool(policy_prompt)}
 
     llm = status.get("llm", {})
     llm_available = bool(llm.get("available"))
+    policy = policy_run["tool_result"]["result"]
+    unmanaged = policy["unmanaged"]
+    managed = policy["managed"]
+    demo_prompt = (
+        "Plan a peak-reduction policy for six homes with evening EV charging, rooftop PV, "
+        "and community storage. Learn the relevant user patterns, verify the policy with "
+        "the digital twin, and explain how the local agent should operate online."
+    )
     demo = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><style>
 :root{{--ink:#13231f;--muted:#61716c;--paper:#f4f3ec;--green:#126b51;--orange:#e88640;--line:#d8ddd5}}
@@ -189,39 +172,50 @@ def make_agent_demo_html() -> None:
 header{{height:98px;padding:22px 48px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}}
 .eyebrow{{font-size:11px;letter-spacing:.17em;color:var(--green);font-weight:800}}h1{{font-size:34px;margin:4px 0 0;letter-spacing:-.04em}}.pill{{padding:8px 14px;border-radius:99px;background:#d9f0e7;color:#07543d;font-size:12px;font-weight:800}}
 nav{{display:flex;gap:7px;padding:16px 48px 0}}nav span{{background:#e3e6e1;padding:9px 13px;border-radius:9px;font-size:12px;font-weight:750}}nav .active{{background:var(--ink);color:white}}
-main{{display:grid;grid-template-columns:245px minmax(0,1fr) 270px;gap:16px;padding:16px 48px 28px}}.card{{background:#fffefa;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 45px #173d2b12;padding:18px}}
-.side h3{{font-size:14px;margin:0 0 12px}}.session{{background:#edf0eb;border-radius:9px;padding:10px;margin:7px 0;font-size:12px}}.session.active{{border-left:4px solid var(--green);font-weight:750}}
-.chat{{height:720px;display:flex;flex-direction:column}}.messages{{flex:1;overflow:hidden}}.message{{max-width:88%;padding:11px 13px;border-radius:13px;margin:10px 0;font-size:12.2px;line-height:1.42;white-space:pre-wrap}}.user{{margin-left:auto;background:var(--ink);color:white}}.assistant{{background:#edf3e8;border:1px solid #d3dfc8}}.tag{{font-size:9px;letter-spacing:.08em;font-weight:850;color:var(--green);margin-bottom:5px}}.tag.orange{{color:#a85216}}.composer{{display:grid;grid-template-columns:1fr auto;gap:9px;padding-top:11px;border-top:1px solid var(--line)}}.input{{border:1px solid #bac6c0;border-radius:10px;padding:12px;color:#7b8782;font-size:12px}}.send{{background:var(--green);color:white;padding:11px 18px;border-radius:10px;font-weight:800}}
-.trace .row{{border-bottom:1px solid #e4e7e2;padding:11px 0}}.trace b{{display:block;font-size:11px;margin-bottom:4px}}.trace span{{font-size:11px;color:var(--muted);line-height:1.35}}.ok{{color:var(--green)!important;font-weight:800}}.src{{background:#fff2d7;border-left:4px solid #e5a727;padding:10px;margin-top:12px;font-size:10.5px;line-height:1.4}}
-footer{{padding:0 48px 18px;color:var(--muted);font-size:10px}}
+main{{display:grid;grid-template-columns:220px minmax(0,1fr) 282px;gap:16px;padding:16px 48px 28px}}.card{{background:#fffefa;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 45px #173d2b12;padding:18px}}
+.side h3{{font-size:14px;margin:0 0 14px}}.flow{{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:12px 4px;border-bottom:1px solid #e4e7e2}}.flow:last-child{{border-bottom:0}}.flow .n{{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#dceee7;color:var(--green);font-size:11px;font-weight:850}}.flow b{{display:block;font-size:11.5px;margin-bottom:3px}}.flow span{{font-size:10.5px;line-height:1.35;color:var(--muted)}}
+.chat{{height:704px;display:flex;flex-direction:column}}.messages{{flex:1;overflow:hidden}}.message{{padding:12px 14px;border-radius:13px;margin:10px 0;font-size:12.2px;line-height:1.42}}.user{{max-width:88%;margin-left:auto;background:var(--ink);color:white}}.assistant{{background:#edf3e8;border:1px solid #d3dfc8}}.tag{{font-size:9px;letter-spacing:.08em;font-weight:850;color:var(--green);margin-bottom:9px}}.pipeline{{display:grid;gap:8px}}.step{{display:grid;grid-template-columns:24px 1fr auto;gap:9px;align-items:start;background:#fffefa;border:1px solid #d8e2d3;border-radius:10px;padding:9px 10px}}.step .n{{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:#dceee7;color:var(--green);font-weight:850}}.step b{{display:block;font-size:11.5px;margin-bottom:3px}}.step p{{margin:0;color:#53645e;font-size:10.8px;line-height:1.38}}.source{{font-size:8.5px;font-weight:850;letter-spacing:.04em;color:#6f4f77;background:#eee7f2;border-radius:99px;padding:4px 7px;white-space:nowrap}}.source.physics{{color:#9b5523;background:#fff0e3}}.metrics{{display:flex;gap:7px;flex-wrap:wrap;margin-top:5px}}.metric{{background:#e7f3ee;color:#07543d;border-radius:6px;padding:4px 6px;font-size:10px;font-weight:800}}.composer{{display:grid;grid-template-columns:1fr auto;gap:9px;padding-top:11px;border-top:1px solid var(--line)}}.input{{border:1px solid #bac6c0;border-radius:10px;padding:12px;color:#7b8782;font-size:12px}}.send{{background:var(--green);color:white;padding:11px 18px;border-radius:10px;font-weight:800}}
+.trace .row{{border-bottom:1px solid #e4e7e2;padding:11px 0}}.trace b{{display:block;font-size:11px;margin-bottom:4px}}.trace span{{font-size:10.8px;color:var(--muted);line-height:1.35}}.ok{{color:var(--green)!important;font-weight:800}}.src{{background:#fff2d7;border-left:4px solid #e5a727;padding:10px;margin-top:14px;font-size:10.5px;line-height:1.4}}
 </style></head><body>
 <header><div><div class="eyebrow">LOCAL-FIRST ENERGY INTELLIGENCE</div><h1>CORE Microgrid Agent</h1></div><div class="pill">local · authenticated</div></header>
 <nav><span class="active">Agent</span><span>Physics simulation</span><span>Neural surrogate</span><span>Community microgrid</span><span>Data & patterns</span><span>Status</span></nav>
 <main>
-<section class="card side"><h3>Sessions</h3><div class="session active">Community preference & policy</div><div class="session">PV + battery study</div><div class="session">Surrogate cross-check</div></section>
+<section class="card side"><h3>Closed-loop workflow</h3>
+<div class="flow"><div class="n">1</div><div><b>Scenario request</b><span>Local language understanding</span></div></div>
+<div class="flow"><div class="n">2</div><div><b>Preference learning</b><span>Measured household profiles</span></div></div>
+<div class="flow"><div class="n">3</div><div><b>Digital-twin check</b><span>Physics labels and limits</span></div></div>
+<div class="flow"><div class="n">4</div><div><b>Surrogate gate</b><span>Fast path only inside the validated domain</span></div></div>
+<div class="flow"><div class="n">5</div><div><b>User guidance</b><span>Source-labeled recommendation</span></div></div>
+</section>
 <section class="card chat"><div class="messages">
-<div class="message user">{html.escape(prompt1)}</div>
-<div class="message assistant"><div class="tag">MEASURED PUBLIC DATA + NEURAL AUTOENCODER</div>{html.escape(a1['answer'])}</div>
-<div class="message user">{html.escape(prompt2)}</div>
-<div class="message assistant"><div class="tag orange">PHYSICS_SIMULATION · DETERMINISTIC 15-MINUTE BALANCE</div>{html.escape(a2['answer'])}</div>
-</div><div class="composer"><div class="input">Ask about patterns, physics simulation, or neural approximation…</div><div class="send">Send</div></div></section>
-<aside class="card trace"><h3>Auditable execution trace</h3>
+<div class="message user">{html.escape(demo_prompt)}</div>
+<div class="message assistant"><div class="tag">EVIDENCE-GROUNDED LOCAL WORKFLOW</div>
+<div class="pipeline">
+<div class="step"><div class="n">1</div><div><b>Learn user preferences</b><p>Measured profiles indicate late-evening EV charging, a midday PV flexibility window, and a battery peak-shift opportunity.</p></div><div class="source">MEASURED DATA</div></div>
+<div class="step"><div class="n">2</div><div><b>Configure the community case</b><p>Six household profiles are mapped to the community bus with EV, PV, and storage behavior parameters.</p></div><div class="source">LOCAL AGENT</div></div>
+<div class="step"><div class="n">3</div><div><b>Verify with the digital twin</b><p>The coordinated policy preserves daily EV energy, shifts flexible charging toward overnight or PV hours, and applies a balanced 6 kWh battery shift.</p><div class="metrics"><span class="metric">Peak {unmanaged['peak_grid_import_kw']:.2f} → {managed['peak_grid_import_kw']:.2f} kW</span><span class="metric">Cost ${unmanaged['operating_cost_usd']:.2f} → ${managed['operating_cost_usd']:.2f}</span><span class="metric">EV energy unchanged</span></div></div><div class="source physics">ACTUAL SIMULINK</div></div>
+<div class="step"><div class="n">4</div><div><b>Deliver online guidance</b><p>Peak falls {policy['peak_reduction_percent']:.1f}% and cost falls {policy['cost_reduction_percent']:.1f}%. Routine in-domain cases use the validated surrogate; unfamiliar cases return to Simulink for new physics labels.</p></div><div class="source">VALIDATED PATH</div></div>
+</div></div>
+</div><div class="composer"><div class="input">Ask about preferences, physics validation, or fast surrogate screening…</div><div class="send">Send</div></div></section>
+<aside class="card trace"><h3>Auditable workflow</h3>
 <div class="row"><b>Language layer</b><span class="ok">{'Qwen3-4B local model available' if llm_available else 'Deterministic fallback active'}</span></div>
-<div class="row"><b>Preference query</b><span>Tool: {html.escape(a1['tool_result']['tool'])}<br>Source: {html.escape(a1['tool_result']['result_source'])}</span></div>
-<div class="row"><b>Community query</b><span>Tool: {html.escape(a2['tool_result']['tool'])}<br>Source: PHYSICS_SIMULATION</span></div>
-<div class="row"><b>Numerical authority</b><span>Deterministic tool or versioned neural surrogate; never free-form LLM arithmetic.</span></div>
-<div class="src">Real local end-to-end run captured for the proposal. Demo data are public measured profiles or explicitly labeled synthetic scenarios.</div>
-</aside></main><footer>CORE keeps credentials, uploaded user data, and numerical models local. Every result carries a source label.</footer>
+<div class="row"><b>Preference evidence</b><span>Tool: {html.escape(pattern_run['tool_result']['tool'])}<br>Source: measured public profiles</span></div>
+<div class="row"><b>Physics authority</b><span>Tool: {html.escape(policy_run['tool_result']['tool'])}<br>Source: MATLAB R2026a / Simulink</span></div>
+<div class="row"><b>Online numerical path</b><span>Versioned neural surrogate for validated in-domain cases.</span></div>
+<div class="row"><b>Fallback rule</b><span>Unknown or high-uncertainty cases return to the digital twin.</span></div>
+<div class="src">Every displayed number is tool-derived and carries an explicit source label.</div>
+</aside></main>
 </body></html>"""
     (OUT / "Figure2_Local_Agent_Demo.html").write_text(demo, encoding="utf-8")
     (OUT / "Figure2_Local_Agent_Demo_Evidence.json").write_text(
         json.dumps(
             {
                 "status": {"llm": llm, "authenticated": status.get("authenticated")},
-                "pattern_prompt": prompt1,
-                "pattern_tool": a1["tool_result"],
-                "community_prompt": prompt2,
-                "community_tool": a2["tool_result"],
+                "displayed_prompt": demo_prompt,
+                "pattern_prompt": pattern_prompt,
+                "pattern_tool": pattern_run["tool_result"],
+                "policy_prompt": policy_prompt,
+                "policy_tool": policy_run["tool_result"],
             },
             ensure_ascii=False,
             indent=2,

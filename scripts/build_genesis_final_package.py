@@ -266,8 +266,8 @@ def build_proposal(lang: str, output: Path) -> None:
         doc.add_heading("2. Research plan and closed-loop workflow", level=1)
         paragraph(doc, "The user can upload interval data or describe a new scenario in ordinary language. The agent converts the request into a constrained configuration, selects a deterministic simulator or the versioned surrogate, checks units and operating limits, and returns the result with its source. Unknown or high-uncertainty cases are sent to Simulink; only verified trajectories become new training data.", 9.0, 1.0)
         add_figure(doc, FIG / "Figure2_Local_Agent_Demo.png", 4.85,
-                   "Figure 2. Working local-agent demonstration captured from a real authenticated run. The first query retrieves measured-data behavior classes; the second executes a deterministic community simulation. The trace identifies the tool and numerical source, including deterministic fallback when the language server is unavailable.")
-        paragraph(doc, "Each request produces two outputs: an answer for the user and an evidence record for the researcher. The record preserves normalized inputs, selected tool, data and model version, range checks, and the reason for any fallback. During development, disagreements between the surrogate and Simulink become targeted retraining cases. This turns the demonstration into a closed experimental pipeline rather than a one-way conversational interface.", 8.55, 1.0)
+                   "Figure 2. English-only prototype interface showing one closed-loop request: local language interpretation, measured-data preference learning, Simulink digital-twin verification, a surrogate eligibility gate, and source-labeled guidance. The right panel records the tool and numerical provenance.")
+        paragraph(doc, "The interface compresses the Figure 1 framework into a readable demonstration. One user question becomes a sequence of auditable steps rather than two unrelated chat exchanges. The user receives the policy and verified effect; the researcher retains the preference source, Simulink evidence, surrogate-use rule, and fallback decision. During development, disagreements between the surrogate and Simulink become targeted retraining cases.", 8.55, 1.0)
         doc.add_heading("Work packages and validation", level=2)
         grid_table(doc, ["Task", "Research method", "Decision-grade milestone"], [
             ("T1 — Behavior learning\nM1–M6", "Quality-control public interval data; train sequence autoencoders/Transformers; cluster only stable, interpretable patterns; quantify calendar, temperature, EV, PV and battery signatures.", "Household/season holdout; calibrated 24-h prediction; pattern stability and anomaly tests; bilingual pattern atlas."),
@@ -287,8 +287,8 @@ def build_proposal(lang: str, output: Path) -> None:
         doc.add_heading("2. 研究方案与闭环流程", level=1)
         paragraph(doc, "用户可以上传分时数据，也可以用日常语言描述新工况。智能体把请求转换为有约束的配置，选择确定性仿真器或版本化代理模型，检查单位和运行边界，并在回答中标明数值来源。未知或不确定度高的工况会转交 Simulink；只有经过物理验证的轨迹才能进入新的训练集。", 9.0, 1.0)
         add_figure(doc, FIG / "Figure2_Local_Agent_Demo.png", 4.85,
-                   "图 2. 从真实登录运行中截取的本地智能体演示。第一次查询调用实测数据的行为分类，第二次运行确定性社区仿真；右侧轨迹明确列出工具和数值来源，并在语言服务器不可用时标明确定性降级。")
-        paragraph(doc, "每次请求都会形成两类输出：面向用户的答案，以及面向研究人员的证据记录。证据记录保留规范化输入、所选工具、数据和模型版本、范围检查以及回退原因。开发过程中，代理模型与 Simulink 的分歧会被保存为定向再训练工况。这样，演示系统就成为可闭环验证的实验流程，而不是单向聊天界面。", 8.55, 1.0)
+                   "图 2. 全英文原型界面用一条请求展示闭环流程：本地语言理解、实测数据偏好学习、Simulink 数字孪生验证、代理模型适用性闸门，以及带来源标签的建议。右侧记录工具和数值溯源。")
+        paragraph(doc, "该界面把图 1 的框架压缩为一条容易理解的演示链路：一个用户问题被拆成可审计的连续步骤，而不是两个互不相关的问答。用户看到策略及经验证的效果；研究人员保留偏好来源、Simulink 证据、代理模型使用规则和回退决定。开发过程中，代理模型与 Simulink 的分歧会被保存为定向再训练工况。", 8.55, 1.0)
         doc.add_heading("研究任务与验证方法", level=2)
         grid_table(doc, ["任务", "研究方法", "可判定里程碑"], [
             ("T1—行为学习\nM1–M6", "质控公开分时数据；训练序列自编码器/Transformer；只保留稳定且可解释的聚类；量化日历、温度、电动车、光伏和电池特征。", "按家庭/季节留出；校准的 24 小时预测；模式稳定性与异常测试；双语行为图谱。"),

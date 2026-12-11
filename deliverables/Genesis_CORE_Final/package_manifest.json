@@ -1,5 +1,5 @@
 {
-  "built_utc": "2026-12-11T14:28:20.553167+00:00",
+  "built_utc": "2026-12-11T14:40:15.337175+00:00",
   "project": "CORE: Local Scientific AI Agent for Auditable Community-Microgrid Digital Twins",
   "page_limit": "three pages per proposal; references separate",
   "files": [
@@ -10,23 +10,23 @@
     },
     {
       "path": "documents/CORE_Genesis_PreProposal_EN.docx",
-      "bytes": 861308,
-      "sha256": "088da10ea777408fe9a42d2adea08d752681a29aaa0888d5947f8dafd6390112"
+      "bytes": 830765,
+      "sha256": "8a119023b9229d26d832602f5da3aff0102f538d69ea52b270d51eb95b4b87b1"
     },
     {
       "path": "documents/CORE_Genesis_PreProposal_EN.pdf",
-      "bytes": 711675,
-      "sha256": "367750a4a587a441dd2fab5478091edf8fa9b50b9927f2f4f8eadb071df7a321"
+      "bytes": 687821,
+      "sha256": "215f6c7565111a71ade6619448f9975611d04127c32177ca5c378c8567d42919"
     },
     {
       "path": "documents/CORE_Genesis_PreProposal_ZH.docx",
-      "bytes": 861675,
-      "sha256": "31efee2f1e0d1e7f6786170c7cee3223cd4a601c928def5c0fa6461cc59fed4d"
+      "bytes": 831155,
+      "sha256": "234a2a39a44fcb41a8f6b8bada2923b3eb19714bb8125348bea52ba7904026e2"
     },
     {
       "path": "documents/CORE_Genesis_PreProposal_ZH.pdf",
-      "bytes": 1264595,
-      "sha256": "dcb9309885845774644f44afbe630f73cca8d34b2fb3aeb7e9f8cc413ecd7222"
+      "bytes": 1242331,
+      "sha256": "2aaded50fe1938e38b559e8bbb485472669748d47be1fbb4a58d681757257985"
     },
     {
       "path": "documents/CORE_References_and_Public_Data_Evidence.docx",
@@ -60,8 +60,8 @@
     },
     {
       "path": "evidence/Figure2_Local_Agent_Demo_Evidence.json",
-      "bytes": 18149,
-      "sha256": "76b269f278a4dc392dea6b71fd63a0dd73439892d4ff0a1e2d889cddf351cd96"
+      "bytes": 3966,
+      "sha256": "0ccb42082b2c647572bdc1e5bb66be30aba27157f63d2a6a36b30ed818f0092d"
     },
     {
       "path": "evidence/Figure3_evidence.json",
@@ -140,18 +140,18 @@
     },
     {
       "path": "figures/Figure2_Local_Agent_Demo.html",
-      "bytes": 5980,
-      "sha256": "951a1303fa244c733cdd560012071055e49483f15cbb2aad061b7c270f046b33"
+      "bytes": 7183,
+      "sha256": "d9780de0481c56e3c1d45d067ce464f2ccdcacbc5af33666d913cb4ac1999fb9"
     },
     {
       "path": "figures/Figure2_Local_Agent_Demo.png",
-      "bytes": 265672,
-      "sha256": "fbe6641284fe5c2ce7c6c34c3c454e16c9736cc9d2e7a3508d8b3301fb31ecfd"
+      "bytes": 238702,
+      "sha256": "7c27acab323ed3f85f7218525d02470c5ec5e2491be75b19fde381f477015053"
     },
     {
       "path": "figures/Figure2_Local_Agent_Demo_Evidence.json",
-      "bytes": 18149,
-      "sha256": "76b269f278a4dc392dea6b71fd63a0dd73439892d4ff0a1e2d889cddf351cd96"
+      "bytes": 3966,
+      "sha256": "0ccb42082b2c647572bdc1e5bb66be30aba27157f63d2a6a36b30ed818f0092d"
     },
     {
       "path": "figures/Figure3_evidence.json",
@@ -210,13 +210,13 @@
     },
     {
       "path": "rendered/EN/final-2.png",
-      "bytes": 578838,
-      "sha256": "b3916be14d77e2fef8964698f3bebbb6f07256df14ee5ad7efb2419a5ea7c9f9"
+      "bytes": 567223,
+      "sha256": "6f6e500148acb3dcc1f7817272dd31ca9ebb2cb86abdd8e88a970d958927f4d1"
     },
     {
       "path": "rendered/EN/final-3.png",
-      "bytes": 587143,
-      "sha256": "f143f697211d34c8ddb21b16e28fc2c14b4ffb94ba69df630251bb330e183ed8"
+      "bytes": 578080,
+      "sha256": "31dd4f53380ef84848908eb01ede94ef40a93befc3557777ce3b0700ba9ac474"
     },
     {
       "path": "rendered/EN/page-1.png",
@@ -255,13 +255,13 @@
     },
     {
       "path": "rendered/ZH/final-2.png",
-      "bytes": 754298,
-      "sha256": "f645556c352f34a379a51e6865c1ede453fa0456e4044fa65fc6e67556ac6c2c"
+      "bytes": 738649,
+      "sha256": "5c214b4856b23aaa5bb95defb346c947ab30ac8ec9911367c84946133eb46554"
     },
     {
       "path": "rendered/ZH/final-3.png",
-      "bytes": 782163,
-      "sha256": "23de6698c24bd3a3108c1a047b37749fe3780c0b4b954630d50e44bd66d9d066"
+      "bytes": 773715,
+      "sha256": "d4991789421fa8a38afb5c7efe63a025e61f3d0d5cc8859c33c10fc7ac774687"
     },
     {
       "path": "rendered/ZH/newpage-1.png",
