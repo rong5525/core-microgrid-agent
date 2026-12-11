@@ -227,8 +227,9 @@ def build_proposal(lang: str, output: Path) -> None:
     if not zh:
         doc.add_heading("1. Need, central idea, and program fit", level=1)
         paragraph(doc, "Community microgrids must plan around people as well as equipment. Two homes with the same annual energy use can create very different evening peaks because of work schedules, electric-vehicle charging, rooftop solar, or battery behavior. Today those patterns are usually studied separately from detailed power-system models, while high-fidelity simulation is too slow for thousands of interactive questions. CORE closes that gap with a local, open-weight scientific AI agent: it learns interpretable user patterns, configures an executable community model, and answers routine questions through a validated neural surrogate. The language model organizes the request; deterministic tools and versioned numerical models remain the authority for every number.", 9.0, 1.1)
-        add_figure(doc, FIG / "Figure1_CORE_High_Level_Framework.png", 7.25,
+        add_figure(doc, FIG / "Figure1_CORE_High_Level_Framework.png", 5.20,
                    "Figure 1. CORE high-level framework. Smart-meter, weather and preference data feed a local agent. Simulink supplies physics labels and verifies unfamiliar cases; the validated surrogate handles fast online predictions. Operational measurements close the calibration loop.")
+        paragraph(doc, "Figure 1 makes the division of labor explicit. The physical community supplies time-series evidence; the local agent learns transferable behavior representations and converts questions into constrained inputs; the executable model remains the authority for unfamiliar conditions. The difficult scientific problem is maintaining agreement among these layers as devices, seasons and user routines change. CORE will therefore report both prediction quality and how reliably the agent recognizes that it should defer to physics.", 8.65, 1.0)
         doc.add_heading("Hypothesis and objectives", level=2)
         paragraph(doc, "Our hypothesis is that a locally deployable, evidence-grounded agent can preserve user privacy and physical accountability while reducing the time from a community question to a defensible operating recommendation. We will:", 8.8, 0.5)
         bullet(doc, "learn a compact atlas of ordinary, EV, PV, and behind-the-meter battery behaviors, including uncertainty and household-level adaptation;")
@@ -244,8 +245,9 @@ def build_proposal(lang: str, output: Path) -> None:
     else:
         doc.add_heading("1. 需求、核心思想与项目契合度", level=1)
         paragraph(doc, "社区微电网既要考虑设备，也要考虑人的行为。即使两户家庭全年用电量相同，工作作息、电动车充电、屋顶光伏和户用电池也可能造成完全不同的晚高峰。现有研究往往把用户行为与详细电力系统模型分开处理，而高保真仿真又难以在交互式场景中反复运行数千次。CORE 用本地、开放权重的科学智能体连接这两部分：先学习可解释的用户模式，再配置可执行的社区模型，并由经过验证的神经网络代理快速回答常规问题。语言模型只负责理解和组织任务；所有数值均由确定性工具和版本化数值模型给出。", 9.0, 1.1)
-        add_figure(doc, FIG / "Figure1_CORE_High_Level_Framework.png", 7.25,
+        add_figure(doc, FIG / "Figure1_CORE_High_Level_Framework.png", 5.20,
                    "图 1. CORE 高层框架。电表、天气和用户偏好进入本地智能体；Simulink 产生物理标签并验证陌生工况；经验证的代理模型负责快速在线预测；实际运行数据持续用于校准。")
+        paragraph(doc, "图 1 明确了三层的职责边界：物理社区提供分时证据，本地智能体学习可迁移的行为表示并把问题转换成受约束的输入，可执行模型则对陌生工况保留最终数值权。真正的科学难点，是当设备、季节和用户作息改变时仍让三层保持一致。因此，CORE 不仅报告预测精度，还将量化智能体能否可靠识别何时必须回到物理模型。", 8.65, 1.0)
         doc.add_heading("科学假设与研究目标", level=2)
         paragraph(doc, "我们的假设是：一个可本地部署、以证据为基础的智能体，能够在保护用户隐私并保持物理可信度的同时，大幅缩短从社区问题到可执行建议的时间。具体目标是：", 8.8, 0.5)
         bullet(doc, "建立普通负荷、电动车、光伏和表后电池的紧凑行为图谱，并给出不确定性和住户级适配；")
@@ -263,8 +265,9 @@ def build_proposal(lang: str, output: Path) -> None:
     if not zh:
         doc.add_heading("2. Research plan and closed-loop workflow", level=1)
         paragraph(doc, "The user can upload interval data or describe a new scenario in ordinary language. The agent converts the request into a constrained configuration, selects a deterministic simulator or the versioned surrogate, checks units and operating limits, and returns the result with its source. Unknown or high-uncertainty cases are sent to Simulink; only verified trajectories become new training data.", 9.0, 1.0)
-        add_figure(doc, FIG / "Figure2_Local_Agent_Demo.png", 7.18,
+        add_figure(doc, FIG / "Figure2_Local_Agent_Demo.png", 5.20,
                    "Figure 2. Working local-agent demonstration captured from a real authenticated run. The first query retrieves measured-data behavior classes; the second executes a deterministic community simulation. The trace identifies the tool and numerical source, including deterministic fallback when the language server is unavailable.")
+        paragraph(doc, "Each request produces two outputs: an answer for the user and an evidence record for the researcher. The record preserves normalized inputs, selected tool, data and model version, range checks, and the reason for any fallback. During development, disagreements between the surrogate and Simulink become targeted retraining cases. This turns the demonstration into a closed experimental pipeline rather than a one-way conversational interface.", 8.55, 1.0)
         doc.add_heading("Work packages and validation", level=2)
         grid_table(doc, ["Task", "Research method", "Decision-grade milestone"], [
             ("T1 — Behavior learning\nM1–M6", "Quality-control public interval data; train sequence autoencoders/Transformers; cluster only stable, interpretable patterns; quantify calendar, temperature, EV, PV and battery signatures.", "Household/season holdout; calibrated 24-h prediction; pattern stability and anomaly tests; bilingual pattern atlas."),
@@ -283,8 +286,9 @@ def build_proposal(lang: str, output: Path) -> None:
     else:
         doc.add_heading("2. 研究方案与闭环流程", level=1)
         paragraph(doc, "用户可以上传分时数据，也可以用日常语言描述新工况。智能体把请求转换为有约束的配置，选择确定性仿真器或版本化代理模型，检查单位和运行边界，并在回答中标明数值来源。未知或不确定度高的工况会转交 Simulink；只有经过物理验证的轨迹才能进入新的训练集。", 9.0, 1.0)
-        add_figure(doc, FIG / "Figure2_Local_Agent_Demo.png", 7.18,
+        add_figure(doc, FIG / "Figure2_Local_Agent_Demo.png", 5.20,
                    "图 2. 从真实登录运行中截取的本地智能体演示。第一次查询调用实测数据的行为分类，第二次运行确定性社区仿真；右侧轨迹明确列出工具和数值来源，并在语言服务器不可用时标明确定性降级。")
+        paragraph(doc, "每次请求都会形成两类输出：面向用户的答案，以及面向研究人员的证据记录。证据记录保留规范化输入、所选工具、数据和模型版本、范围检查以及回退原因。开发过程中，代理模型与 Simulink 的分歧会被保存为定向再训练工况。这样，演示系统就成为可闭环验证的实验流程，而不是单向聊天界面。", 8.55, 1.0)
         doc.add_heading("研究任务与验证方法", level=2)
         grid_table(doc, ["任务", "研究方法", "可判定里程碑"], [
             ("T1—行为学习\nM1–M6", "质控公开分时数据；训练序列自编码器/Transformer；只保留稳定且可解释的聚类；量化日历、温度、电动车、光伏和电池特征。", "按家庭/季节留出；校准的 24 小时预测；模式稳定性与异常测试；双语行为图谱。"),
@@ -304,9 +308,12 @@ def build_proposal(lang: str, output: Path) -> None:
     page_break(doc)
     if not zh:
         doc.add_heading("3. Preliminary evidence, impact, and execution plan", level=1)
-        add_figure(doc, FIG / "Figure3A_Patterns_Simulink_Policy_Surrogate.png", 7.23,
+        add_figure(doc, FIG / "Figure3A_Patterns_Simulink_Policy_Surrogate.png", 7.10,
                    "Figure 3. Preliminary evidence. (a) Six operational patterns distilled from measured public datasets. (b–c) An actual MATLAB R2026a/Simulink six-house companion run: coordinated EV timing and a balanced community-battery shift reduced peak import 13.3% and operating cost 5.9% without changing daily EV energy. (d) A separately trained Python-physics surrogate achieved held-out R² of 0.953/0.949/0.928/0.904/0.857 for grid energy/peak/cost/renewables/unserved energy. It is not presented as Simulink-trained accuracy.")
+        paragraph(doc, "Evidence boundary. Panel (a) comes from measured public household data; panels (b-c) come from an actual Simulink run with synthetic tariff and policy assumptions; panel (d) reports a separate surrogate trained on deterministic Python-physics cases. The sources are shown together but are not pooled into one accuracy claim. They establish feasibility and define the next validation gap: a larger Simulink-labeled corpus with household, season and scenario holdouts.", 8.5, 0.8)
         paragraph(doc, "Why the policy is justified. The learned atlas shows that late-evening EV charging and poorly timed battery charging can coincide with the community peak, while PV creates a midday window. The tested policy therefore preserves each vehicle’s daily energy but shifts flexible charging toward overnight/PV hours and moves 6 kWh of community-battery charge/discharge across the day. In the actual Simulink run, grid energy remained 91.71 kWh while peak fell from 5.47 to 4.74 kW and cost from $19.49 to $18.35. This is a transparent preliminary rule, not a claim of optimal control; the proposed research will learn and validate policies across seasons and uncertainty.", 8.55, 1.0)
+        doc.add_heading("Year-one decision standard", level=2)
+        paragraph(doc, "The team will advance the integrated approach only if behavior classes remain stable under household and seasonal holdouts, the surrogate meets its declared error targets inside the training domain, the uncertainty gate catches at least 95% of out-of-domain cases, and physical balance or limit violations remain below 1%. A result that misses these gates will still yield a useful benchmark and failure map, but it will not be presented as a real-time decision tool.", 8.35, 0.8)
         doc.add_heading("Team, deliverables, and decision points", level=2)
         grid_table(doc, ["Item", "Plan"], [
             ("Leadership", "PI Jian Hu: manufacturing/energy-system modeling, digital-twin validation and project leadership. Co-PI Rongheng Li: public-data learning, local agent, surrogate modeling, deployment and reproducibility."),
@@ -326,9 +333,12 @@ def build_proposal(lang: str, output: Path) -> None:
         paragraph(doc, "A successful prototype will support planning, resilience studies, demand-response design and user-facing explanations on a 16 GB local computer, with larger training jobs performed separately. The same evidence pattern—open local reasoning, fast surrogate, executable fallback and versioned labels—can transfer to manufacturing, buildings and other cyber-physical systems. The internal-selection decision is therefore whether to advance a focused one-year validation effort while the team confirms the required domestic partner and formal cost-share structure.", 8.4, 0)
     else:
         doc.add_heading("3. 初步证据、预期影响与执行计划", level=1)
-        add_figure(doc, FIG / "Figure3A_Patterns_Simulink_Policy_Surrogate.png", 7.23,
+        add_figure(doc, FIG / "Figure3A_Patterns_Simulink_Policy_Surrogate.png", 7.10,
                    "图 3. 初步证据。(a) 从公开实测数据提炼的六类运行模式。(b–c) 在 MATLAB R2026a/Simulink 中实际运行的六住宅伴随模型：协调电动车充电时间并进行平衡的社区电池移峰后，峰值购电降低 13.3%，运行成本降低 5.9%，而每日电动车用能不变。(d) 单独用 Python 物理仿真训练的代理模型，对购电/峰值/成本/可再生占比/未供电量得到 0.953/0.949/0.928/0.904/0.857 的测试集 R²；该结果并非 Simulink 训练精度。")
+        paragraph(doc, "证据边界。(a) 来自公开的家庭实测数据；(b-c) 来自实际 Simulink 运行，其中电价和控制策略属于合成演示假设；(d) 来自用确定性 Python 物理工况单独训练的代理模型。三类来源被并列展示，但不会合并成一个精度结论。它们用于证明可行性，并明确下一步缺口：建立更大的 Simulink 标注工况库，按家庭、季节和工况进行留出验证。", 8.5, 0.8)
         paragraph(doc, "策略依据。行为图谱显示，晚间电动车充电和不合时宜的电池充电容易与社区高峰重合，而光伏提供了中午的灵活用能窗口。因此，初步策略保持每辆电动车的每日能量不变，只把可调充电移到夜间或光伏时段，并让社区电池在一天内平衡地充、放各 6 kWh。在实际 Simulink 运行中，电网购电量保持约 91.71 kWh，峰值从 5.47 降到 4.74 kW，成本从 19.49 美元降到 18.35 美元。这是透明的初步规则，不是最优控制结论；拟开展的研究将跨季节和不确定性学习并验证策略。", 8.55, 1.0)
+        doc.add_heading("第一年继续推进的判据", level=2)
+        paragraph(doc, "只有在行为类别通过家庭和季节留出后仍保持稳定、代理模型在声明域内达到误差目标、域外闸门至少识别 95% 的陌生工况，而且能量平衡或限值违例低于 1% 时，团队才会把集成方案推进为实时工具。若未达到门槛，项目仍将交付基准与失败工况图谱，但不会把结果包装成可直接决策的系统。", 8.35, 0.8)
         doc.add_heading("团队、交付物与决策节点", level=2)
         grid_table(doc, ["项目", "计划"], [
             ("负责人", "PI 胡健：制造/能源系统建模、数字孪生验证和项目统筹。Co-PI Rongheng Li：公开数据学习、本地智能体、代理模型、部署与可复现性。"),
@@ -344,6 +354,8 @@ def build_proposal(lang: str, output: Path) -> None:
             ("代理超出训练范围", "显式域外闸门、保守拒答和自动 Simulink 验证。"),
             ("把运行速度误当科学有效性", "每项基准同时报告物理规则检查、留出误差、数据溯源和回退率。"),
         ], [2.05, 5.10], 6.85)
+        doc.add_heading("延展价值与下一步决策", level=2)
+        paragraph(doc, "成功的原型将在 16 GB 本地计算机上支持规划、韧性分析、需求响应设计和面向用户的解释，较大的训练任务则单独运行。同一套证据路径——开放的本地推理、快速代理、可执行模型回退和版本化标签——还可迁移到制造、建筑及其他信息物理系统。内部遴选需要决定的是：是否推进为期一年的聚焦验证，同时由团队确认美国境内合作方及正式配套经费结构。", 8.4, 0)
 
     core = doc.core_properties
     core.title = "CORE Genesis Mission Platform Internal Pre-Proposal"

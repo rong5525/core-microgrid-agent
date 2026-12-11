@@ -245,14 +245,17 @@ def make_results_composites() -> None:
     labels = ["Grid energy", "Grid peak", "Cost", "Renewables", "Unserved"]
     r2 = [metrics["metrics"][t]["r2"] for t in targets]
 
-    fig = plt.figure(figsize=(13.4, 8.1))
-    gs = fig.add_gridspec(2, 12, height_ratios=[1.16, 1.0], hspace=.28, wspace=.75)
-    ax0 = fig.add_subplot(gs[0, :])
+    # Compact one-row proposal layout.  Panel (a) keeps approximately the same
+    # printed scale as the previous two-row version, while panels (b-d) no
+    # longer consume a second half-page.
+    fig = plt.figure(figsize=(13.4, 3.55))
+    gs = fig.add_gridspec(1, 4, width_ratios=[4.15, 3.85, 2.20, 2.80], wspace=.58)
+    ax0 = fig.add_subplot(gs[0, 0])
     ax0.imshow(pattern_img)
     ax0.axis("off")
     ax0.text(0.005, .99, "a", transform=ax0.transAxes, ha="left", va="top", fontsize=13, weight="bold", bbox=dict(fc="white", ec="none", pad=2))
 
-    ax1 = fig.add_subplot(gs[1, :6])
+    ax1 = fig.add_subplot(gs[0, 1])
     t = curves.time_h
     ax1.plot(t, curves.unmanaged_import_kw, color=COLORS["red"], lw=1.65, label="Unmanaged")
     ax1.plot(t, curves.managed_import_kw, color=COLORS["green"], lw=1.65, label="Coordinated policy")
@@ -268,7 +271,7 @@ def make_results_composites() -> None:
         ax1.spines[side].set_visible(True)
     ax1.text(.02, .04, f"Peak −{peak_drop:.1f}%   Cost −{cost_drop:.1f}%\nSame daily EV energy; balanced battery shift", transform=ax1.transAxes, fontsize=8.0, color=COLORS["ink"], weight="bold")
 
-    ax2 = fig.add_subplot(gs[1, 6:9])
+    ax2 = fig.add_subplot(gs[0, 2])
     normalized = np.array([[100, 100], [100 * m.peak_grid_import_kw / u.peak_grid_import_kw, 100 * m.operating_cost_usd / u.operating_cost_usd]])
     x = np.arange(2)
     ax2.bar(x - .18, normalized[0], .34, color="#C8CDD0", label="Unmanaged")
@@ -281,7 +284,7 @@ def make_results_composites() -> None:
     ax2.text(.18, normalized[1, 0] - 1.5, f"−{peak_drop:.1f}%", ha="center", va="top", color="white", fontsize=7.6, weight="bold")
     ax2.text(1.18, normalized[1, 1] - 1.5, f"−{cost_drop:.1f}%", ha="center", va="top", color="white", fontsize=7.6, weight="bold")
 
-    ax3 = fig.add_subplot(gs[1, 9:])
+    ax3 = fig.add_subplot(gs[0, 3])
     y = np.arange(len(r2))
     ax3.barh(y, r2, color=[COLORS["blue"], "#3B87A5", COLORS["green"], COLORS["orange"], COLORS["purple"]], height=.62)
     ax3.set_yticks(y, labels, fontsize=7.5)
@@ -289,12 +292,14 @@ def make_results_composites() -> None:
     ax3.set_xlim(.80, 1.0)
     ax3.set_xlabel("Held-out R²")
     ax3.set_title("d  Neural surrogate", loc="left", fontsize=10.2, weight="bold")
+    ax3.tick_params(axis="y", pad=1)
     for i, value in enumerate(r2):
         ax3.text(value + .004, i, f"{value:.3f}", va="center", fontsize=7.6, weight="bold")
     for ax in (ax1, ax2, ax3):
         ax.grid(False)
         ax.tick_params(labelsize=8)
-    fig.text(.995, .012, "Measured profiles → actual R2026a Simulink run → separately trained Python-physics surrogate", ha="right", fontsize=7.4, color=COLORS["muted"])
+    fig.subplots_adjust(left=.02, right=.985, bottom=.20, top=.90)
+    fig.text(.995, .018, "Measured profiles → actual R2026a Simulink run → separately trained Python-physics surrogate", ha="right", fontsize=7.4, color=COLORS["muted"])
     for suffix in ("png", "pdf"):
         fig.savefig(OUT / f"Figure3A_Patterns_Simulink_Policy_Surrogate.{suffix}", dpi=320 if suffix == "png" else None, bbox_inches="tight", pad_inches=.05)
     plt.close(fig)

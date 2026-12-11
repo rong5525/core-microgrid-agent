@@ -1,5 +1,5 @@
 {
-  "built_utc": "2026-12-11T12:35:08.061777+00:00",
+  "built_utc": "2026-12-11T13:59:22.158096+00:00",
   "project": "CORE: Local Scientific AI Agent for Auditable Community-Microgrid Digital Twins",
   "page_limit": "three pages per proposal; references separate",
   "files": [
@@ -10,28 +10,28 @@
     },
     {
       "path": "documents/CORE_Genesis_PreProposal_EN.docx",
-      "bytes": 1153155,
-      "sha256": "a4ec57ed43abaac608c3d19cd269eb112e9aae281a132c19700a3a110de53aaf"
+      "bytes": 1082953,
+      "sha256": "468dfb3e58addae0563815d9b1ba2e9faeaaa9065043012e484bd4593175d758"
     },
     {
       "path": "documents/CORE_Genesis_PreProposal_EN.pdf",
-      "bytes": 703827,
-      "sha256": "ebf4684998ffd9d7f7ac18f51dc7db245202ea29507c045d7488e9bdfc39c757"
+      "bytes": 682086,
+      "sha256": "e75abf781fb6854702b7eff44cfeaaa3a91a70f482012986e7cf3140641a5a47"
     },
     {
       "path": "documents/CORE_Genesis_PreProposal_ZH.docx",
-      "bytes": 1153227,
-      "sha256": "5d02d1fb97baaad12e2f2a88b42bf808124fe6a27a2b429058cbf6716af9edaf"
+      "bytes": 1083318,
+      "sha256": "0028845dcc5037904b1b4c74b128ffbd2b9364a7e12f99edaf25ea57897f5c60"
     },
     {
       "path": "documents/CORE_Genesis_PreProposal_ZH.pdf",
-      "bytes": 938588,
-      "sha256": "7531e72a32149cef82feabca9f68e64fb5976ae7c7872de57276eca2da326cf2"
+      "bytes": 1234830,
+      "sha256": "5875b8235ffd9d5a96bb6a684487438b1f22f125dc15e25666d346f2bb0f7516"
     },
     {
       "path": "documents/CORE_References_and_Public_Data_Evidence.docx",
       "bytes": 40145,
-      "sha256": "7c348175cb8ac9c6d259e74e143c32a023357ea87eb486950c980bf55b567052"
+      "sha256": "c1a4b457f747f377eb9fd1af6b6ec8639bc6b3eab62614a6c28ff45f3580316b"
     },
     {
       "path": "documents/CORE_References_and_Public_Data_Evidence.md",
@@ -160,23 +160,23 @@
     },
     {
       "path": "figures/Figure3A_Patterns_Simulink_Policy_Surrogate.pdf",
-      "bytes": 78837,
-      "sha256": "4a584fcf20cab1b0cbd0a8f6c29e245ab4b8db5d5d91f2c3b08978cd2db35892"
+      "bytes": 63531,
+      "sha256": "227ca237d18f0a8b940f6e1083f9a00eb5da113e9e0add763ca65d1e6351f659"
     },
     {
       "path": "figures/Figure3A_Patterns_Simulink_Policy_Surrogate.png",
-      "bytes": 506121,
-      "sha256": "8078befb06dda50c8f70d1e35ebda4515bf53d2c32ad804e3c07bf5fbd09c95e"
+      "bytes": 416912,
+      "sha256": "0d3e7fa1fa3a3fcf4ece077dbb3122034f75b9eaee8fe845d5bc2c9000caacb1"
     },
     {
       "path": "figures/Figure3B_Simulink_Model_and_Results.pdf",
-      "bytes": 41009,
-      "sha256": "3db1720f444c4f8b0a911b10819d0d6af5c40cc1e6656fd02927fabd5579f976"
+      "bytes": 38183,
+      "sha256": "b767adbb717b22ec9506300876bd6b5b2a34b2a819e4f6885c7a311fd9a1d9d8"
     },
     {
       "path": "figures/Figure3B_Simulink_Model_and_Results.png",
-      "bytes": 363864,
-      "sha256": "f243b2f4f0daa14b4b929f6164645bb9b38c469e3f128de7df55568982716077"
+      "bytes": 356626,
+      "sha256": "51de1bb49f3ae2859e0b86db500341501378fd5e1113e94b2fa5ed733f2c65af"
     },
     {
       "path": "models_simulink/build_and_run_learned_patterns.m",
@@ -205,18 +205,18 @@
     },
     {
       "path": "rendered/EN/final-1.png",
-      "bytes": 245293,
-      "sha256": "61c509ca1f4ea9fe80b0d9d3421716f8ecbaff7680693ab9bc031e76e6405ae6"
+      "bytes": 583685,
+      "sha256": "467cb81781406c1a9d4f88e29f81f535c7a3e5ab3e05d1ff45bd8b7b327c5828"
     },
     {
       "path": "rendered/EN/final-2.png",
-      "bytes": 243138,
-      "sha256": "514be53d07b106d0cc36ab04971c4ad2b3ca8233289149c46c32867ec25aaff4"
+      "bytes": 604180,
+      "sha256": "6b78c3eda00ce96e0a5db078ec0b3b83028d2282cc07a1986d260c5cc6eb3565"
     },
     {
       "path": "rendered/EN/final-3.png",
-      "bytes": 254620,
-      "sha256": "b012187b951dfe5fabb940c7dcb05ee25cb6e41fbf64073400859102ca71682a"
+      "bytes": 587143,
+      "sha256": "f143f697211d34c8ddb21b16e28fc2c14b4ffb94ba69df630251bb330e183ed8"
     },
     {
       "path": "rendered/EN/page-1.png",
@@ -250,18 +250,18 @@
     },
     {
       "path": "rendered/ZH/final-1.png",
-      "bytes": 333252,
-      "sha256": "5a6150f022ed0bb0680b9792da6e5901a7694fbff0b33ff3ac81f661714ec7c1"
+      "bytes": 779460,
+      "sha256": "933648569f7c24b6e60785f68e967ab50f43b1d909b264924cbfd064a0785570"
     },
     {
       "path": "rendered/ZH/final-2.png",
-      "bytes": 324935,
-      "sha256": "ca5eefa1e091e146db4eaf6c1a487dd6cb4c252b21f57579135efcbf944e4511"
+      "bytes": 779630,
+      "sha256": "5c8473245cc5048ede0c0306fe9b57ecde890ca6fdd04c5e5c1021808db16d24"
     },
     {
       "path": "rendered/ZH/final-3.png",
-      "bytes": 300310,
-      "sha256": "9dc47bdd8af994cef8e9d04665257611848fcb16771d25521139bd3eb00088a1"
+      "bytes": 782163,
+      "sha256": "23de6698c24bd3a3108c1a047b37749fe3780c0b4b954630d50e44bd66d9d066"
     },
     {
       "path": "rendered/ZH/newpage-1.png",
