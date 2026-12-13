@@ -25,11 +25,12 @@ function card(title, output, score, inspect) {
   return article;
 }
 
-function row(values) {
+function row(values, mobileLabels = []) {
   const tr = document.createElement("tr");
-  for (const value of values) {
+  for (const [index, value] of values.entries()) {
     const td = document.createElement("td");
     td.textContent = value;
+    if (mobileLabels[index]) td.dataset.mobileLabel = mobileLabels[index];
     tr.append(td);
   }
   return tr;
@@ -126,7 +127,7 @@ function show({language, numerical}) {
     el("followup").replaceChildren(...trial.cases.map(c => row([
       c.kind === "public_alias" ? "Public alias" : "Descriptive", c.request,
       label(c.expected), label(c.before), label(c.after)
-    ])));
+    ], ["", "", "Expected", "Before", "With feedback"])));
     el("feedback_note").textContent = summary + "Public aliases are invented demo tags. Teacher weights stay frozen.";
   };
   modes.forEach(([name], i) => el("feedback-mode").add(new Option(name, i)));
