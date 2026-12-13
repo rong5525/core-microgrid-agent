@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOSAIC Energy | Teacher–Student Pilot</title>
+  <link rel="stylesheet" href="pilot.css">
+  <script src="pilot.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../" class="back">Home</a>
+      <p class="eyebrow">MOSAIC ENERGY · EXPERIMENT 01</p>
+      <h1>One request.<br>Teacher and student.</h1>
+      <p class="intro">Compare an open-weight teacher with a smaller student. Trace a household request to a usage profile, a Simulink result and its neural approximation.</p>
+      <p class="metadata">Recorded experiment · Synthetic benchmark requests and client feedback</p>
+    </header>
+    <p id="notice" role="status">Loading verified experiment results…</p>
+    <div id="report" hidden>
+      <section aria-labelledby="task1">
+        <p class="eyebrow">TASK 1 · SHARED TEACHER</p>
+        <h2 id="task1">Understand the request</h2>
+        <label for="case">Held-out demo request</label>
+        <select id="case"></select>
+        <blockquote id="request"></blockquote>
+        <p id="expected"></p>
+        <div class="cards" id="compare"></div>
+        <p class="note" id="training"></p>
+      </section>
+      <section aria-labelledby="task2">
+        <p class="eyebrow">TASK 2 · SPECIALIZED STUDENT AND SURROGATE</p>
+        <h2 id="task2">Check the physics</h2>
+        <p id="community" class="note"></p>
+        <label for="profile">Numerical scenario</label>
+        <select id="profile"></select>
+        <p id="evidence"></p>
+        <div class="numbers">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Output</th><th scope="col">Simulink</th><th scope="col">MLP</th><th scope="col">Test MAE</th><th scope="col">Test RMSE</th><th scope="col">Test R²</th></tr></thead>
+              <tbody id="results"></tbody>
+            </table>
+          </div>
+          <canvas width="600" height="300" id="line" role="img" aria-label="Simulink grid import trace in kW over 24 hours."></canvas>
+        </div>
+        <p class="note" id="runs"></p>
+      </section>
+      <section aria-labelledby="task3">
+        <p class="eyebrow">TASK 3 · TWO-WAY EXCHANGE</p>
+        <h2 id="task3">Send feedback with limits</h2>
+        <div class="cards">
+          <article><h3>Teacher → Student</h3><p id="down"></p></article>
+          <article><h3>Student → Teacher</h3><p id="up"></p></article>
+          <article><h3>Gate tests</h3><p id="gates"></p></article>
+        </div>
+        <label for="feedback-mode">Feedback policy</label>
+        <select id="feedback-mode"></select>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Check</th><th scope="col">Independent prompt</th><th scope="col">Expected</th><th scope="col">Before</th><th scope="col">With feedback</th></tr></thead>
+            <tbody id="followup"></tbody>
+          </table>
+        </div>
+        <p class="note" id="feedback_note"></p>
+      </section>
+      <footer><a href="https://github.com/rong5525/core-microgrid-agent/blob/main/docs/mosaic/METHOD.md">Methods, reproducibility and model sources</a> · <a href="simulink_labels.csv">Simulink labels (CSV)</a></footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -25,6 +25,13 @@ from .simulation import simulate_day
 
 
 MAX_UPLOAD_BYTES = 50 * 1024 * 1024
+MOSAIC_FILES = {
+    "/mosaic/": ("index.html", "text/html"),
+    "/mosaic/pilot.css": ("pilot.css", "text/css"),
+    "/mosaic/pilot.js": ("pilot.js", "text/javascript"),
+    "/mosaic/report.json": ("report.json", "application/json"),
+    "/mosaic/simulink_labels.csv": ("simulink_labels.csv", "text/csv"),
+}
 
 
 @dataclass
@@ -119,6 +126,20 @@ class CoreHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body))); self.send_header("Cache-Control", "public, max-age=3600")
         self.send_header("X-Content-Type-Options", "nosniff"); self.end_headers(); self.wfile.write(body)
 
+    def _serve_mosaic(self, path: str) -> None:
+        name, content_type = MOSAIC_FILES[path]
+        target = self.server.state.root / "docs" / "mosaic" / name
+        if not target.is_file():
+            self._error(404, "Install the MOSAIC pilot report in docs/mosaic.")
+            return
+        body = target.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", f"{content_type}; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self._security_headers()
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self) -> None:
         try:
             path = urlparse(self.path).path
@@ -136,7 +157,9 @@ class CoreHandler(BaseHTTPRequestHandler):
             user = self._require_user()
             if not user:
                 return
-            if path == "/api/sessions":
+            if path in MOSAIC_FILES:
+                self._serve_mosaic(path)
+            elif path == "/api/sessions":
                 self._json(200, {"ok": True, "sessions": self.server.state.db.chats(user)})
             elif path.startswith("/api/sessions/"):
                 chat_id = path.rsplit("/", 1)[-1]

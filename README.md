@@ -2,6 +2,10 @@
 
 A local-first bilingual web agent for measured-public-data load-pattern analysis, 15-minute community microgrid simulation, and fast neural-network screening. Numerical answers come from deterministic tools or trained surrogates; the optional Qwen3-4B/llama.cpp service only organizes wording.
 
+## MOSAIC Energy research pilot
+
+[Open the teacher–student comparison](https://core.yuhong.li/mosaic/) to inspect Google Gemma 3 4B and 1B routes, held-out numerical predictions against actual Simulink runs, and the controlled feedback experiment. The [pilot methods](docs/mosaic/METHOD.md) include the data and model sources, split definitions, limitations and local reproduction commands.
+
 ## What is included
 
 - A measured-public-data atlas built from 512 London homes, all 300 Ausgrid solar homes, one long-duration UCI household, and concurrent Open-Meteo weather.
